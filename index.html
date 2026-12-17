@@ -262,7 +262,8 @@
         .hero .copy { position:absolute; left:0; right:0; bottom:96px; z-index:3; color:#fff; }
         .hero .copy small { display:inline-block; font-size:14px; font-weight:600; background:rgba(255,255,255,.16); backdrop-filter:blur(6px); padding:6px 14px; border-radius:999px; }
         .hero .copy h1 { font-size:clamp(30px,4.2vw,54px); line-height:1.3; letter-spacing:-.035em; margin:16px 0 0; font-weight:800; text-shadow:0 2px 20px rgba(0,0,0,.25); }
-        .hero .copy p { margin-top:12px; font-size:17px; max-width:640px; opacity:.9; text-shadow:0 1px 10px rgba(0,0,0,.3); }
+        .hero .copy p { margin-top:12px; font-size:17px; max-width:560px; opacity:.9; text-shadow:0 1px 10px rgba(0,0,0,.3); }
+        @media (max-width:1280px) { .hero .cap { display:none; } }
         .hero .ctrl { position:absolute; right:max(24px, calc((100vw - 1200px)/2 + 24px)); bottom:104px; z-index:3; display:flex; gap:8px; align-items:center; color:#fff; }
         .hero .dots { display:flex; gap:7px; }
         .hero .dots i { width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.45); transition:width .3s; cursor:pointer; overflow:hidden; position:relative; }
