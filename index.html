@@ -27,6 +27,7 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <!-- 아이콘 (Lucide Icons) -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>tailwind.config = { theme: { extend: { colors: { blue: { 50:"#EEF3FB",100:"#D9E5F6",200:"#B5CBEC",300:"#88A9DC",400:"#5A86C9",500:"#3A6BB8",600:"#1F57A8",700:"#194A8F",800:"#163F7C",900:"#112F5C" } } } } };</script>
     <style>
         body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; scroll-behavior: smooth; }
         .tab-content { display: none; }
@@ -191,60 +192,297 @@
             font-weight: 500;
         }
 .drag-active { border-color: #059669 !important; background-color: #ecfdf5 !important; }
+
+        /* ===================== 2026-12 디자인 개편 (학교 포털형) ===================== */
+        :root { --brand:#1F57A8; --brand-d:#163F7C; --brand-l:#EAF1FB; --heart:#E46A7A; --line:#E5E7EB; --soft:#666; --hd-h:84px; }
+        body { word-break: keep-all; -webkit-font-smoothing: antialiased; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .mk { width:40px; height:40px; border-radius:10px; background:var(--brand); display:grid; place-items:center; color:#fff; flex:none; }
+
+        /* 헤더 */
+        #hd { position: fixed; inset: 0 0 auto 0; z-index: 60; color: #fff; transition: background .25s, box-shadow .25s, color .25s; }
+        #hd.solid, #hd:hover, body.sub #hd { background: #fff; color: #222; box-shadow: 0 1px 0 var(--line); }
+        #hd .hd { display:flex; align-items:center; height: var(--hd-h); }
+        #hd .logo { display:flex; align-items:center; gap:10px; flex:none; width:250px; cursor:pointer; }
+        #hd .logo b { display:block; font-size:20px; letter-spacing:-.03em; line-height:1.15; font-weight:800; }
+        #hd .logo small { display:block; font-size:11px; opacity:.75; letter-spacing:-.01em; }
+        #hd .gnb { display:flex; flex:1; justify-content:center; height:100%; }
+        #hd .gnb > li { display:flex; }
+        #hd .gnb .nav-btn { display:flex; align-items:center; justify-content:center; width:132px; font-size:17px; font-weight:700; position:relative; }
+        #hd .gnb .nav-btn:after { content:""; position:absolute; left:28px; right:28px; bottom:22px; height:3px; background:var(--brand); transform:scaleX(0); transition:transform .2s; }
+        #hd .gnb > li:hover .nav-btn, #hd .gnb .nav-btn.on { color: var(--brand); }
+        body.home #hd:not(.solid):not(:hover) .gnb .nav-btn.on { color:#fff; }
+        #hd .gnb > li:hover .nav-btn:after, #hd .gnb .nav-btn.on:after { transform:scaleX(1); }
+        #hd .util { display:flex; gap:8px; align-items:center; width:250px; justify-content:flex-end; }
+        #hd .util a { font-size:13px; font-weight:600; border:1px solid currentColor; padding:6px 12px; border-radius:999px; white-space:nowrap; display:flex; align-items:center; gap:5px; }
+        #hd .util a.tel { background:var(--brand); border-color:var(--brand); color:#fff; }
+        #hd .mega { position:absolute; left:0; right:0; top:var(--hd-h); background:#fff; border-top:1px solid var(--line); box-shadow:0 20px 30px -20px rgba(0,0,0,.25); display:none; color:#222; }
+        #hd:hover:not(.nomega) .mega { display:block; }
+        #hd .mega .in { display:flex; }
+        #hd .mega .sp { width:250px; flex:none; padding:26px 0; color:var(--soft); font-size:13.5px; line-height:1.6; }
+        #hd .mega .sp b { display:block; color:var(--brand); font-size:19px; margin-bottom:6px; }
+        #hd .mega .cols { flex:1; display:flex; justify-content:center; }
+        #hd .mega ul { width:132px; padding:24px 0 30px; border-left:1px solid var(--line); text-align:center; }
+        #hd .mega ul:last-child { border-right:1px solid var(--line); }
+        #hd .mega li button { display:block; width:100%; padding:6px 10px; font-size:14.5px; color:#444; }
+        #hd .mega li button:hover { color:var(--brand); font-weight:600; }
+        #hd .mega .sp2 { width:250px; flex:none; }
+        #hd .mbtn, #hd .mnav { display:none; }
+        #mobile-menu { background:#fff; color:#222; border-top:1px solid var(--line); box-shadow:0 20px 30px -20px rgba(0,0,0,.3); max-height:calc(100vh - 60px); overflow:auto; }
+        #mobile-menu dl { display:grid; grid-template-columns:110px 1fr; border-bottom:1px solid var(--line); }
+        #mobile-menu dt { padding:14px 18px; font-weight:800; color:var(--brand); font-size:15px; background:#F7F9FC; }
+        #mobile-menu dd { display:flex; flex-wrap:wrap; gap:4px 14px; padding:12px 16px; margin:0; }
+        #mobile-menu dd button { font-size:14.5px; color:#333; padding:3px 0; }
+
+        /* 서브 페이지 상단 */
+        body.sub main { padding-top: var(--hd-h); }
+        #sub-visual { display:none; position:relative; color:#fff; background:#163F7C center/cover; }
+        body.sub #sub-visual { display:block; }
+        #sub-visual:before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(17,47,92,.92), rgba(31,87,168,.6)); }
+        #sub-visual .in { position:relative; padding:46px 24px 44px; }
+        #sub-visual .crumb { font-size:13.5px; opacity:.85; }
+        #sub-visual h2 { font-size:34px; font-weight:800; letter-spacing:-.03em; margin-top:6px; }
+        #sub-tabs { background:#fff; border-bottom:1px solid var(--line); }
+        #sub-tabs .wrap { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+        #sub-tabs button { flex:none; padding:15px 18px; font-size:15px; font-weight:600; color:#555; }
+        #sub-tabs button:hover { color:var(--brand); }
+        #sub-tabs:empty { display:none; }
+        /* 서브 상단 띠에 제목이 있으므로 본문 큰 제목은 숨김 (요소와 ID는 유지) */
+        #about-main-title, #admission-main-title, #gallery-main-title, #schedule-main-title, #community-main-title { display:none; }
+        #about-main-title + div { margin-top:0; }
+
+        /* 홈: 사진 슬라이드 */
+        #home { background:#fff; }
+        .hero { position:relative; height:min(92vh,820px); min-height:520px; overflow:hidden; background:#1c2b44; }
+        .hero .slide { position:absolute; inset:0; background:#2a3a55 center/cover; opacity:0; transition:opacity 1.2s; transform:scale(1.04); }
+        .hero .slide.prev { opacity:1; z-index:0; transition:none; }
+        .hero .slide.on { opacity:1; z-index:1; animation:kb 8s linear forwards; }
+        @keyframes kb { to { transform:scale(1); } }
+        .hero:after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 48%, rgba(10,25,55,.72) 100%); }
+        .hero .copy { position:absolute; left:0; right:0; bottom:96px; z-index:3; color:#fff; }
+        .hero .copy small { display:inline-block; font-size:14px; font-weight:600; background:rgba(255,255,255,.16); backdrop-filter:blur(6px); padding:6px 14px; border-radius:999px; }
+        .hero .copy h1 { font-size:clamp(30px,4.2vw,54px); line-height:1.3; letter-spacing:-.035em; margin:16px 0 0; font-weight:800; text-shadow:0 2px 20px rgba(0,0,0,.25); }
+        .hero .copy p { margin-top:12px; font-size:17px; max-width:640px; opacity:.9; text-shadow:0 1px 10px rgba(0,0,0,.3); }
+        .hero .ctrl { position:absolute; right:max(24px, calc((100vw - 1200px)/2 + 24px)); bottom:104px; z-index:3; display:flex; gap:8px; align-items:center; color:#fff; }
+        .hero .dots { display:flex; gap:7px; }
+        .hero .dots i { width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.45); transition:width .3s; cursor:pointer; overflow:hidden; position:relative; }
+        .hero .dots i.on { width:44px; background:rgba(255,255,255,.35); }
+        .hero .dots i.on:after { content:""; position:absolute; inset:0; background:#fff; transform-origin:left; animation:bar 5s linear forwards; }
+        .hero.paused .dots i.on:after { animation-play-state:paused; }
+        @keyframes bar { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+        .hero .cap { font-size:13.5px; opacity:.9; margin-right:10px; }
+        .hero .num { font-size:13px; opacity:.85; margin-left:6px; }
+        .hero .num em { font-style:normal; opacity:.6; }
+        .hero .pp { width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.5); display:grid; place-items:center; font-size:11px; color:#fff; }
+
+        /* 홈: 게시판 + 상담 안내 */
+        .row1 { display:grid; grid-template-columns:1.25fr 1fr; gap:40px; margin-top:-40px; position:relative; z-index:3; }
+        .row1 > *, .row2 > *, .top1 > div, .hlist li button { min-width:0; }
+        .hboard { background:#fff; border-radius:20px; padding:30px 34px; box-shadow:0 20px 50px -30px rgba(0,0,0,.35); }
+        .htabs { display:flex; gap:26px; border-bottom:1px solid var(--line); align-items:flex-end; }
+        .htabs button { font-size:18px; font-weight:700; color:#AAA; padding:0 0 12px; position:relative; }
+        .htabs button.on { color:var(--brand); }
+        .htabs button.on:after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--brand); }
+        .htabs .more { margin-left:auto; font-size:13.5px; color:var(--soft); font-weight:500; }
+        .top1 { display:flex; gap:20px; padding:22px 0 18px; border-bottom:1px dashed var(--line); cursor:pointer; }
+        .top1 .date { flex:none; text-align:center; width:72px; }
+        .top1 .date b { display:block; font-size:30px; color:var(--brand); line-height:1.1; font-weight:800; }
+        .top1 .date span { font-size:13px; color:var(--soft); }
+        .top1 h3 { margin:0 0 6px; font-size:18px; font-weight:700; display:flex; gap:8px; align-items:center; }
+        .top1 h3 span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+        .top1 h3 em { font-style:normal; font-size:11px; background:var(--heart); color:#fff; border-radius:999px; width:18px; height:18px; display:grid; place-items:center; flex:none; }
+        .top1:hover h3 span { color:var(--brand); }
+        .top1 p { color:var(--soft); font-size:14.5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .hlist li { display:flex; justify-content:space-between; gap:16px; padding:9px 0; font-size:15px; }
+        .hlist li button { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; text-align:left; }
+        .hlist li button:hover { color:var(--brand); }
+        .hlist li button:before { content:"·"; margin-right:8px; color:var(--brand); font-weight:800; }
+        .hlist li span { color:#999; font-size:14px; flex:none; }
+        .hbanner { border-radius:20px; background:var(--brand); color:#fff; padding:34px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+        .hbanner:before { content:""; position:absolute; right:-70px; top:-70px; width:280px; height:280px; border-radius:50%; border:40px solid rgba(255,255,255,.07); }
+        .hbanner:after { content:""; position:absolute; right:30px; bottom:-60px; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,.06); }
+        .hbanner small { font-weight:700; font-size:13px; background:#fff; color:var(--brand); border-radius:6px; padding:4px 10px; align-self:flex-start; }
+        .hbanner h3 { font-size:25px; line-height:1.4; margin:16px 0 8px; letter-spacing:-.02em; font-weight:800; }
+        .hbanner p { color:#D6E3F7; font-size:15px; }
+        .hbanner .tel { font-size:30px; font-weight:800; margin-top:18px; position:relative; z-index:1; }
+        .hbanner .bt { margin-top:auto; padding-top:22px; display:flex; gap:10px; flex-wrap:wrap; position:relative; z-index:1; }
+        .hbanner .bt button { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:10px; padding:10px 16px; font-size:14px; font-weight:600; }
+        .hbanner .bt button:hover { background:rgba(255,255,255,.24); }
+
+        /* 홈: 공통 제목, 학교 이야기 */
+        .hsec { padding:70px 0; }
+        .sh { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; }
+        .sh h2 { font-size:28px; letter-spacing:-.03em; font-weight:800; }
+        .sh h2 small { display:block; font-size:13px; color:var(--brand); letter-spacing:.14em; font-weight:700; margin-bottom:4px; }
+        .sh .more { font-size:14px; color:var(--soft); }
+        .sh .more:hover { color:var(--brand); }
+        #home-recent-posts { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+        .nc { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:transform .2s, box-shadow .2s; cursor:pointer; }
+        .nc:hover { transform:translateY(-4px); box-shadow:0 16px 30px -20px rgba(0,0,0,.4); }
+        .nc img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#eef1f5; }
+        .nc > div { padding:18px 20px 20px; }
+        .nc small { color:var(--brand); font-weight:700; font-size:12.5px; }
+        .nc h3 { margin:4px 0 8px; font-size:17px; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.8em; }
+        .nc p { margin-bottom:12px; font-size:14px; color:var(--soft); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .nc time { font-size:13px; color:#999; }
+
+        /* 홈: 포토갤러리 + 학교 상징 */
+        .hgray { background:#F5F6F8; }
+        .row2 { display:grid; grid-template-columns:2fr 1fr; gap:40px; }
+        .gal { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:180px 180px; gap:10px; }
+        .gal button { border-radius:12px; background:#ccc center/cover; position:relative; overflow:hidden; }
+        .gal button:first-child { grid-row:span 2; }
+        .gal button span { position:absolute; left:12px; bottom:10px; color:#fff; font-size:13.5px; font-weight:600; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+        .gal button:after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 55%, rgba(0,0,0,.35)); }
+        .gal button span { z-index:1; }
+        .cicard { background:#fff; border-radius:16px; padding:28px; height:370px; display:flex; flex-direction:column; }
+        .cicard .ci { display:grid; gap:14px; margin-bottom:auto; }
+        .cicard .ci div { display:flex; gap:14px; align-items:center; font-size:14.5px; color:#444; }
+        .cicard .ci i { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; flex:none; font-style:normal; font-weight:800; color:#fff; }
+        .cicard .go { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:16px; font-weight:700; color:var(--brand); }
+
+        /* 홈: 바로가기 */
+        .quick { display:grid; grid-template-columns:repeat(8,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+        .quick > * { display:flex; flex-direction:column; align-items:center; gap:12px; padding:30px 0; font-size:15px; font-weight:600; color:#444; position:relative; }
+        .quick > * + *:before { content:""; position:absolute; left:0; top:30%; bottom:30%; width:1px; background:var(--line); }
+        .quick svg { width:40px; height:40px; stroke:var(--brand); stroke-width:1.4; fill:none; transition:transform .2s; }
+        .quick > *:hover svg { transform:translateY(-4px); }
+        .quick > *:hover { color:var(--brand); }
+
+        /* 하단 */
+        #site-footer { background:#fff; border-top:1px solid var(--line); margin-top:64px; font-size:13.5px; color:var(--soft); }
+        body.home #site-footer { margin-top:0; }
+        #site-footer .fl { border-bottom:1px solid var(--line); }
+        #site-footer .fl .wrap { display:flex; gap:22px; padding:16px 24px; flex-wrap:wrap; }
+        #site-footer .fl button, #site-footer .fl a { color:#555; }
+        #site-footer .fl .b { color:var(--brand); font-weight:700; }
+        #site-footer .fw { display:flex; gap:30px; padding:30px 24px 50px; align-items:flex-start; }
+        #site-footer .f-logo { display:flex; gap:8px; align-items:center; font-weight:800; color:#888; flex:none; }
+        #site-footer .f-logo .mk { background:#9AA3AF; width:32px; height:32px; border-radius:8px; }
+
+        @media (max-width:1100px) {
+            #hd .gnb .nav-btn { width:auto; padding:0 16px; font-size:16px; }
+            #hd .gnb .nav-btn:after { left:16px; right:16px; }
+            #hd .logo, #hd .util { width:auto; }
+            #hd .util a:not(.tel) { display:none; }
+            #hd .mega .sp, #hd .mega .sp2 { display:none; }
+            #hd .mega ul { width:120px; }
+            #home-recent-posts { grid-template-columns:repeat(3,1fr); }
+            #home-recent-posts .nc:nth-child(n+4) { display:none; }
+        }
+        @media (max-width:860px) {
+            :root { --hd-h:60px; }
+            #hd { background:#fff; color:#222; box-shadow:0 1px 0 var(--line); }
+            #hd .gnb, #hd .util, #hd .mega { display:none !important; }
+            #hd .mbtn { display:flex; margin-left:auto; gap:2px; }
+            #hd .mbtn > * { width:42px; height:42px; display:grid; place-items:center; }
+            #hd .mnav { display:flex; overflow-x:auto; background:var(--brand-d); scrollbar-width:none; }
+            #hd .mnav::-webkit-scrollbar { display:none; }
+            #hd .mnav button { flex:none; color:#fff; padding:12px 16px; font-size:15px; font-weight:600; opacity:.8; }
+            #hd .mnav button.on { opacity:1; box-shadow:inset 0 -3px 0 #fff; }
+            body.sub main { padding-top:105px; }
+            .hero { height:62vh; min-height:420px; margin-top:105px; }
+            .hero .cap, .hero .num, .hero .copy p { display:none; }
+            .hero .copy { bottom:60px; }
+            .hero .copy h1 { font-size:27px; }
+            .hero .copy h1 br { display:none; }
+            .hero .ctrl { bottom:24px; left:24px; right:auto; }
+            #sub-visual .in { padding:30px 20px; }
+            #sub-visual h2 { font-size:26px; }
+            .row1, .row2 { grid-template-columns:1fr; gap:24px; }
+            .row1 { margin-top:24px; }
+            .hboard { padding:24px 20px; box-shadow:none; border:1px solid var(--line); }
+            .htabs { gap:18px; }
+            .htabs button { font-size:16px; }
+            #home-recent-posts { grid-template-columns:repeat(2,1fr); gap:14px; }
+            #home-recent-posts .nc:nth-child(n+4) { display:block; }
+            .nc > div { padding:14px; }
+            .nc h3 { font-size:15px; }
+            .nc p { display:none; }
+            .gal { grid-template-rows:130px 130px; }
+            .cicard { height:auto; }
+            .quick { grid-template-columns:repeat(4,1fr); }
+            .quick > * { padding:22px 0; font-size:13.5px; }
+            .quick > *:nth-child(5):before { display:none; }
+            .quick > *:nth-child(n+5) { border-top:1px solid var(--line); }
+            .hsec { padding:50px 0; }
+            #site-footer .fw { flex-direction:column; gap:14px; }
+        }
+        @media (max-width:420px) {
+            .wrap { padding:0 18px; }
+            #hd .logo b { font-size:18px; }
+            #hd .logo small { display:none; }
+            .hbanner { padding:28px 24px; }
+            .hbanner h3 { font-size:21px; }
+            .sh h2 { font-size:23px; }
+            .gal { grid-template-columns:1fr 1fr; grid-template-rows:150px 110px 110px; }
+            .gal button:first-child { grid-column:span 2; grid-row:span 1; }
+        }
+
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen home">
 
     <!-- [상단 헤더 네비게이션] -->
-    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- 학교 로고 -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="showTab('home')">
-                    <div class="w-11 h-11 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-md shadow-blue-200 relative shrink-0">
-                        <i data-lucide="heart" class="w-6 h-6 fill-current"></i>
-                        <span class="absolute text-blue-600 font-black text-xs">+</span>
-                    </div>
-                    <div>
-                        <span id="nav-school-name" class="text-xl font-bold text-slate-900 tracking-tight block">마음더하기학교</span>
-                        <span id="nav-school-sub" class="text-xs text-blue-600 font-medium block">인천시교육청 지정 치유형 위탁교육기관</span>
-                    </div>
-                </div>
-
-                <!-- 데스크톱 메뉴 -->
-                <nav class="hidden lg:flex space-x-1 font-medium text-sm">
-                    <button onclick="showTab('home')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-tab="home">홈</button>
-                    <button onclick="showTab('about')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-tab="about">학교소개</button>
-                    <button onclick="showTab('admission')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-tab="admission">위탁절차</button>
-                    <button onclick="showTab('gallery')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-tab="gallery">수업·행사활동</button>
-                    <button onclick="showTab('schedule')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-tab="schedule">학사일정</button>
-                    <button onclick="showTab('community')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-tab="community">마음더하기 광장</button>
-                </nav>
-
-                <!-- 우측 메뉴: 블로그 / 전화 -->
-                <div class="flex items-center space-x-2">
-                    <a href="https://blog.naver.com/mdlove503" target="_blank" rel="noopener" class="hidden sm:flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition border border-emerald-200">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>네이버 블로그</span>
-                    </a>
-                    <a id="nav-phone-link" href="tel:032-503-7080" class="flex items-center space-x-1.5 bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-blue-700 transition shadow-sm">
-                        <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
-                        <span id="nav-phone-text">032-503-7080</span>
-                    </a>
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
+    <header id="hd">
+        <div class="wrap hd">
+            <div class="logo" onclick="showTab('home')">
+                <span class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6" stroke="#1F57A8" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                <span><b id="nav-school-name">마음더하기학교</b><small id="nav-school-sub">인천시교육청 지정 치유형 위탁교육기관</small></span>
             </div>
-            
-            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-sm font-medium">
-                <button onclick="showTab('home'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-blue-50">홈</button>
-                <button onclick="showTab('about'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-blue-50">학교소개</button>
-                <button onclick="showTab('admission'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-blue-50">위탁절차</button>
-                <button onclick="showTab('gallery'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-blue-50">수업·행사활동</button>
-                <button onclick="showTab('schedule'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-blue-50">학사일정</button>
-                <button onclick="showTab('community'); toggleMobileMenu()" class="p-2.5 rounded-lg text-left hover:bg-blue-50">마음더하기 광장</button>
+
+            <!-- 데스크톱 메뉴 -->
+            <ul class="gnb">
+                <li><button onclick="showTab('about')" class="nav-btn" data-tab="about">학교소개</button></li>
+                <li><button onclick="showTab('admission')" class="nav-btn" data-tab="admission">위탁안내</button></li>
+                <li><button onclick="showTab('gallery')" class="nav-btn" data-tab="gallery">교육활동</button></li>
+                <li><button onclick="showTab('schedule')" class="nav-btn" data-tab="schedule">학사일정</button></li>
+                <li><button onclick="showTab('community')" class="nav-btn" data-tab="community">마음더하기 광장</button></li>
+            </ul>
+
+            <!-- 우측: 블로그 / 전화 -->
+            <div class="util">
+                <a href="https://blog.naver.com/mdlove503" target="_blank" rel="noopener">네이버 블로그</a>
+                <a id="nav-phone-link" class="tel" href="tel:032-503-7080"><i data-lucide="phone" class="w-3.5 h-3.5"></i><span id="nav-phone-text">032-503-7080</span></a>
             </div>
+
+            <!-- 모바일: 전화 / 전체메뉴 -->
+            <div class="mbtn">
+                <a href="tel:032-503-7080" aria-label="전화 걸기"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+                <button onclick="toggleMobileMenu()" aria-label="전체 메뉴"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            </div>
+        </div>
+
+        <!-- 모바일 가로 메뉴 -->
+        <nav class="mnav">
+            <button data-tab="home" onclick="showTab('home')">홈</button>
+            <button data-tab="about" onclick="showTab('about')">학교소개</button>
+            <button data-tab="admission" onclick="showTab('admission')">위탁안내</button>
+            <button data-tab="gallery" onclick="showTab('gallery')">교육활동</button>
+            <button data-tab="schedule" onclick="showTab('schedule')">학사일정</button>
+            <button data-tab="community" onclick="showTab('community')">마음더하기 광장</button>
+        </nav>
+
+        <!-- 펼침 메뉴 (PC) -->
+        <div class="mega"><div class="wrap in">
+            <div class="sp"><b>마음더하기학교</b>인천광역시교육청 지정<br>치유형 대안교육 위탁교육기관</div>
+            <div class="cols">
+                <ul><li><button onclick="goSub('about','about-goals')">설립목적</button></li><li><button onclick="goSub('about','about-ci')">학교 상징(CI)</button></li><li><button onclick="goSub('about','about-curriculum')">교육과정</button></li><li><button onclick="goSub('about','about-map')">오시는 길</button></li></ul>
+                <ul><li><button onclick="goSub('admission','admission-steps')">위탁 절차</button></li><li><button onclick="goSub('admission','admission-blog-content')">입학조사서</button></li></ul>
+                <ul><li><button onclick="goGallery('교과수업')">교과수업</button></li><li><button onclick="goGallery('체험활동')">체험활동</button></li><li><button onclick="goGallery('교내행사')">교내행사</button></li></ul>
+                <ul><li><button onclick="showTab('schedule')">월간 학사일정</button></li></ul>
+                <ul><li><button onclick="goBoard('학부모게시판')">학부모게시판</button></li><li><button onclick="goBoard('학생게시판')">학생게시판</button></li><li><button onclick="goBoard('교사게시판')">교사게시판</button></li></ul>
+            </div>
+            <div class="sp2"></div>
+        </div></div>
+
+        <!-- 전체 메뉴 (모바일) -->
+        <div id="mobile-menu" class="hidden">
+            <dl><dt>학교소개</dt><dd><button onclick="goSub('about','about-goals')">설립목적</button><button onclick="goSub('about','about-ci')">학교 상징</button><button onclick="goSub('about','about-curriculum')">교육과정</button><button onclick="goSub('about','about-map')">오시는 길</button></dd></dl>
+            <dl><dt>위탁안내</dt><dd><button onclick="goSub('admission','admission-steps')">위탁 절차</button><button onclick="goSub('admission','admission-blog-content')">입학조사서</button></dd></dl>
+            <dl><dt>교육활동</dt><dd><button onclick="goGallery('교과수업')">교과수업</button><button onclick="goGallery('체험활동')">체험활동</button><button onclick="goGallery('교내행사')">교내행사</button></dd></dl>
+            <dl><dt>학사일정</dt><dd><button onclick="showTab('schedule')">월간 학사일정</button></dd></dl>
+            <dl><dt>광장</dt><dd><button onclick="goBoard('학부모게시판')">학부모게시판</button><button onclick="goBoard('학생게시판')">학생게시판</button><button onclick="goBoard('교사게시판')">교사게시판</button></dd></dl>
         </div>
     </header>
 
@@ -252,78 +490,83 @@
 
         <!-- ==================== 1. 홈 ==================== -->
         <section id="home" class="tab-content active">
-            <!-- 히어로 배너 (구성 수정 가능) -->
-            <div class="relative bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white py-20 px-4 overflow-hidden">
-                <div class="max-w-5xl mx-auto text-center relative z-10">
-                    <span id="hero-badge" class="inline-block py-1 px-3 rounded-full bg-blue-500/30 border border-blue-300/30 text-blue-100 text-xs font-semibold mb-4">
-                        중·고등학교 통합과정 치유형 대안학교 (운영주체: 인천바오로의원)
-                    </span>
-                    <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold mb-5 leading-tight break-keep">
-                        사랑과 존중으로 마음을 치유하고<br>함께 성장하는 행복한 배움터
-                    </h1>
-                    <p id="hero-sub" class="text-base md:text-lg text-blue-100 mb-8 max-w-2xl mx-auto font-light break-keep">
-                        학생 개개인에게 최적화된 정신과적 치유와 소집단 정서 지지 프로그램을 통해 배움의 기쁨과 일상의 회복을 돕습니다.
-                    </p>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <button onclick="showTab('admission')" class="bg-white text-blue-700 px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-50 transition flex items-center space-x-2 text-sm">
-                            <span>위탁절차 및 서류 안내</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                        <button onclick="showTab('gallery')" class="bg-blue-800/60 border border-blue-400/40 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-800 transition text-sm">
-                            수업·체험활동 이야기
-                        </button>
-                    </div>
+            <!-- 사진 슬라이드 (사진은 HERO_SLIDES에서 바꿀 수 있어요) -->
+            <div class="hero" id="hero">
+                <div class="copy"><div class="wrap">
+                    <small id="hero-badge">중·고등학교 통합과정 치유형 대안학교</small>
+                    <h1 id="hero-title">사랑과 존중으로 마음을 치유하고<br>함께 성장하는 행복한 배움터</h1>
+                    <p id="hero-sub">학생 개개인에게 최적화된 정신과적 치유와 소집단 정서 지지 프로그램을 통해 배움의 기쁨과 일상의 회복을 돕습니다.</p>
+                </div></div>
+                <div class="ctrl"><span class="cap"></span><span class="dots"></span><span class="num"><b>01</b> / <em>08</em></span><button class="pp" type="button" aria-label="일시정지">❚❚</button></div>
+            </div>
+
+            <!-- 게시판 + 위탁 상담 안내 -->
+            <div class="wrap row1">
+                <div class="hboard">
+                    <div class="htabs" id="home-board-tabs"></div>
+                    <div id="home-board-body"></div>
+                </div>
+                <div class="hbanner">
+                    <small>위탁 상담 안내</small>
+                    <h3>마음더하기학교 위탁,<br>전화 상담으로 시작합니다</h3>
+                    <p>원적교 담임교사 협의 후 사전 상담을 예약해 주세요.<br>학생·학부모가 함께 방문해 상담합니다.</p>
+                    <a class="tel" href="tel:032-503-7080">032-503-7080</a>
+                    <div class="bt"><button onclick="goSub('admission','admission-steps')">위탁 절차 보기 →</button><button onclick="goSub('admission','admission-blog-content')">입학조사서 내려받기</button></div>
                 </div>
             </div>
 
-            <!-- 3대 핵심 카드 (구성 수정 가능) -->
-            <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-20 mb-14">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div onclick="showTab('about')" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer border border-slate-100">
-                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-3">
-                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
-                        </div>
-                        <h3 id="card1-title" class="text-lg font-bold mb-1.5">맞춤형 치유 교육과정</h3>
-                        <p id="card1-desc" class="text-slate-600 text-sm">보통교과, 대안교과(제과제빵·공예), 치료교과(집단상담·미술심리·실용음악)의 균형 잡힌 운영</p>
-                    </div>
-                    <div onclick="showTab('admission')" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer border border-slate-100">
-                        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-3">
-                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
-                        </div>
-                        <h3 id="card2-title" class="text-lg font-bold mb-1.5">위탁절차 및 양식 다운로드</h3>
-                        <p id="card2-desc" class="text-slate-600 text-sm">사전 상담부터 징검다리교실(적응교육), 정식 위탁까지의 절차 및 입학조사서 서식 다운로드</p>
-                    </div>
-                    <div onclick="showTab('schedule')" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer border border-slate-100">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mb-3">
-                            <i data-lucide="calendar-heart" class="w-6 h-6"></i>
-                        </div>
-                        <h3 id="card3-title" class="text-lg font-bold mb-1.5">월간 학사일정</h3>
-                        <p id="card3-desc" class="text-slate-600 text-sm">네이버 블로그에 공지되는 월별 최신 학사일정과 부평 본교 찾아오시는 길 안내</p>
-                    </div>
-                </div>
-            </div>
+            <!-- 학교 이야기 -->
+            <div class="hsec"><div class="wrap">
+                <div class="sh"><h2><small>SCHOOL STORY</small>학교 이야기</h2><button class="more" onclick="showTab('gallery')">더보기 +</button></div>
+                <div id="home-recent-posts"></div>
+            </div></div>
 
-            <!-- 최근 블로그 이야기 -->
-            <div class="max-w-6xl mx-auto px-4 pb-12">
-                <div class="flex items-center justify-between mb-6">
-                    <div>
-                        <h2 class="text-2xl font-extrabold text-slate-900">최근 학교 이야기</h2>
-                        <p class="text-slate-500 text-sm mt-0.5">네이버 블로그 및 홈페이지에 새로 올라온 소식을 전해드립니다.</p>
-                    </div>
-                    <button onclick="showTab('gallery')" class="text-sm font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
-                        <span>전체보기</span>
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
+            <!-- 포토갤러리 + 학교 상징 -->
+            <div class="hsec hgray"><div class="wrap row2">
+                <div>
+                    <div class="sh"><h2><small>PHOTO</small>포토갤러리</h2><button class="more" onclick="showTab('gallery')">더보기 +</button></div>
+                    <div class="gal" id="home-gallery"></div>
                 </div>
-                <div id="home-recent-posts" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
+                <div>
+                    <div class="sh"><h2><small>ABOUT</small>학교 상징</h2></div>
+                    <div class="cicard">
+                        <div class="ci">
+                            <div><i style="background:#1F57A8">B</i><span><b>파란색</b> — 정서적 안정과 차분한 마음</span></div>
+                            <div><i style="background:#5B6B86">+</i><span><b>십자가</b> — 상처받은 마음과 정신의 치유</span></div>
+                            <div><i style="background:#E46A7A">♥</i><span><b>하트</b> — 사랑과 존중으로 학생들을 보듬는 마음</span></div>
+                        </div>
+                        <button class="go" onclick="showTab('about')">학교소개 바로가기 <span>→</span></button>
+                    </div>
+                </div>
+            </div></div>
+
+            <!-- 바로가기 -->
+            <div class="hsec" style="padding-top:50px"><div class="wrap">
+                <div class="quick">
+                    <button onclick="showTab('about')"><svg viewBox="0 0 40 40"><path d="M6 34V16l14-9 14 9v18H6z"/><path d="M16 34V24h8v10"/></svg>학교소개</button>
+                    <button onclick="goSub('about','about-curriculum')"><svg viewBox="0 0 40 40"><path d="M6 10c5-2 10-2 14 1 4-3 9-3 14-1v22c-5-2-10-2-14 1-4-3-9-3-14-1V10z"/><path d="M20 11v22"/></svg>교육과정</button>
+                    <button onclick="goSub('admission','admission-steps')"><svg viewBox="0 0 40 40"><rect x="9" y="6" width="22" height="28" rx="2"/><path d="M14 14h12M14 20h12M14 26h7"/></svg>위탁절차</button>
+                    <button onclick="goSub('admission','admission-blog-content')"><svg viewBox="0 0 40 40"><path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7M20 18v10M15 23l5 5 5-5"/></svg>입학조사서</button>
+                    <button onclick="showTab('schedule')"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="2"/><path d="M6 16h28M13 5v7M27 5v7"/></svg>학사일정</button>
+                    <button onclick="showTab('community')"><svg viewBox="0 0 40 40"><path d="M6 9h28v18H18l-7 6v-6H6z"/></svg>광장 게시판</button>
+                    <a href="https://blog.naver.com/mdlove503" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6"/><path d="M14 27V13l12 14V13"/></svg>네이버 블로그</a>
+                    <button onclick="goSub('about','about-map')"><svg viewBox="0 0 40 40"><path d="M20 35s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19z"/><circle cx="20" cy="16" r="4"/></svg>오시는 길</button>
+                </div>
+            </div></div>
         </section>
+
+        <!-- 서브 페이지 상단 (홈 외 화면에서 보임) -->
+        <div id="sub-visual"><div class="wrap in">
+            <div class="crumb" id="sub-crumb">홈</div>
+            <h2 id="sub-title"></h2>
+        </div></div>
+        <div id="sub-tabs"></div>
 
         <!-- ==================== 2. 학교소개 ==================== -->
         <section id="about" class="tab-content max-w-5xl mx-auto px-4 py-12">
             <h2 id="about-main-title" class="text-3xl font-extrabold text-slate-900 mb-8 pb-4 border-b">학교소개</h2>
             <div class="grid md:grid-cols-2 gap-8 mb-12">
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div id="about-goals" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 scroll-mt-40">
                     <h3 class="text-xl font-bold text-blue-700 mb-4 flex items-center gap-2">
                         <i data-lucide="sparkles" class="w-5 h-5"></i> 설립목적 (2018년 개교)
                     </h3>
@@ -335,7 +578,7 @@
                         <li>• 가족을 치유하고 가정의 기능이 회복될 수 있도록 지원</li>
                     </ul>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div id="about-ci" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
                     <h3 class="text-xl font-bold text-blue-700 mb-4 flex items-center gap-2">
                         <i data-lucide="heart-handshake" class="w-5 h-5"></i> 학교 상징 (CI 의미)
                     </h3>
@@ -347,7 +590,7 @@
                 </div>
             </div>
 
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 mb-12">
+            <div id="about-curriculum" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 mb-12">
                 <h3 class="text-xl font-bold text-slate-900 mb-6">교육과정 안내 (중·고 통합 3학급)</h3>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
@@ -384,7 +627,7 @@
             </div>
 
             <!-- 오시는 길 (구성 수정 가능) -->
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div id="about-map" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
                 <h3 class="text-xl font-bold text-slate-900 mb-4">오시는 길</h3>
                 <p class="text-slate-600 mb-4 text-sm">📍 <strong>주소:</strong> <span id="about-address-text">인천광역시 부평구 부흥로 329, 로얄프라자 2층 (운영주체: 인천바오로의원)</span></p>
                 <div class="grid md:grid-cols-2 gap-4 text-sm bg-slate-50 p-5 rounded-xl">
@@ -411,7 +654,7 @@
         <!-- ==================== 3. 위탁절차 ==================== -->
         <section id="admission" class="tab-content max-w-5xl mx-auto px-4 py-12">
             <div><h2 id="admission-main-title" class="text-3xl font-extrabold text-slate-900">위탁절차 및 서류 안내</h2><p id="admission-main-desc" class="text-slate-600 text-sm mt-1 mb-8 pb-4 border-b">원적교 담임교사 협의 후 사전 상담 예약부터 적응교육 및 정식 위탁까지의 절차 안내</p></div>
-            <div class="grid md:grid-cols-4 gap-4 mb-10">
+            <div id="admission-steps" class="grid md:grid-cols-4 gap-4 mb-10">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
                     <span class="inline-block w-8 h-8 rounded-full bg-blue-600 text-white font-bold leading-8 mb-3">1</span>
                     <h4 id="step1-title" class="font-bold mb-2">사전 상담 예약</h4>
@@ -559,18 +802,19 @@
     </main>
 
     <!-- [하단 푸터] -->
-    <footer class="bg-slate-900 text-slate-400 py-10 px-4 text-sm mt-16">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div>
-                <span id="footer-school-name" class="text-white font-bold text-base block mb-1">마음더하기학교 (운영주체: 인천바오로의원)</span>
+    <footer id="site-footer">
+        <div class="fl"><div class="wrap">
+            <a class="b" href="https://blog.naver.com/mdlove503" target="_blank" rel="noopener">네이버 블로그</a>
+            <button onclick="goSub('about','about-map')">오시는 길</button>
+            <button onclick="showTab('admission')">위탁안내</button>
+            <a href="tel:032-503-7080">위탁 상담 032-503-7080</a>
+        </div></div>
+        <div class="wrap fw">
+            <div class="f-logo"><span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span><span id="footer-school-name">마음더하기학교 (운영주체: 인천바오로의원)</span></div>
+            <div class="leading-relaxed">
                 <p id="footer-address">인천광역시 부평구 부흥로 329, 로얄프라자 2층 (부평동) | 개교연도: 2018년</p>
                 <p id="footer-contact">전화: 032-503-7080 | 팩스: 032-503-7087 | 이메일: mdlove503@naver.com</p>
-                <div class="mt-2 flex gap-3 text-xs text-slate-400">
-                    <a href="https://blog.naver.com/mdlove503" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">네이버 블로그</a>
-                </div>
-            </div>
-            <div id="footer-copyright" class="text-xs text-slate-500">
-                © 2026 마음더하기학교. All rights reserved.
+                <div id="footer-copyright" class="mt-1 text-slate-400">© 2026 마음더하기학교. All rights reserved.</div>
             </div>
         </div>
     </footer>
@@ -614,16 +858,20 @@
                 target.classList.add('active');
             }
 
-            // 데스크탑 상단 네비게이션 활성 스타일 업데이트
-            const navButtons = document.querySelectorAll('.nav-btn');
-            navButtons.forEach(btn => {
-                const btnTab = btn.getAttribute('data-tab');
-                if (btnTab === tabId) {
-                    btn.className = 'nav-btn px-3 py-2 rounded-lg bg-blue-600 text-white font-bold shadow-sm transition';
-                } else {
-                    btn.className = 'nav-btn px-3 py-2 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition';
-                }
+            // 상단 메뉴(PC·모바일) 활성 표시
+            const menuTab = tabId === 'post-view' ? previousTab : tabId;
+            document.querySelectorAll('.nav-btn, .mnav button').forEach(btn => {
+                btn.classList.toggle('on', btn.getAttribute('data-tab') === menuTab);
             });
+
+            // 홈은 큰 사진 화면, 나머지는 서브 페이지 상단 띠
+            document.body.classList.toggle('home', tabId === 'home');
+            document.body.classList.toggle('sub', tabId !== 'home');
+            renderSubVisual(tabId);
+            const hd = document.getElementById('hd');
+            if (hd && hd.matches(':hover')) { hd.classList.add('nomega'); }
+            const activeMnav = document.querySelector('.mnav button.on');
+            if (activeMnav && activeMnav.scrollIntoView) activeMnav.scrollIntoView({ block: 'nearest', inline: 'center' });
 
             // 각 탭별 최신 렌더링 동기화
             if (tabId === 'schedule') {
@@ -634,6 +882,7 @@
                 renderCommunity();
             } else if (tabId === 'home') {
                 renderHomeRecent();
+                renderHomeBoard();
             }
 
             // 모바일 메뉴 열려있으면 닫기
@@ -645,7 +894,8 @@
             if (window.lucide) {
                 safeIcons();
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            onHeaderScroll();
         }
 
         // 모바일 메뉴 토글
@@ -654,6 +904,145 @@
             if (mobileMenu) {
                 mobileMenu.classList.toggle('hidden');
             }
+        }
+
+        // ==================== 2026-12 개편: 헤더·하위 메뉴 이동 ====================
+        function onHeaderScroll() {
+            const hd = document.getElementById('hd');
+            if (hd) hd.classList.toggle('solid', window.scrollY > 40);
+        }
+        window.addEventListener('scroll', onHeaderScroll, { passive: true });
+        document.addEventListener('DOMContentLoaded', () => {
+            const hd = document.getElementById('hd');
+            if (hd) hd.addEventListener('mouseleave', () => hd.classList.remove('nomega'));
+        });
+
+        // 탭을 연 뒤 그 안의 특정 영역으로 이동
+        function goSub(tabId, anchorId) {
+            showTab(tabId);
+            setTimeout(() => {
+                const el = document.getElementById(anchorId);
+                if (!el) return;
+                const hdH = document.getElementById('hd') ? document.getElementById('hd').offsetHeight : 84;
+                window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - hdH - 20, behavior: 'smooth' });
+            }, 60);
+        }
+        function goGallery(cat) { showTab('gallery'); setGalleryCategory(cat); }
+        function goBoard(board) { showTab('community'); setCommunityBoard(board); }
+
+        const SUB_PAGES = {
+            about: { title: '학교소개', items: [['설립목적', "goSub('about','about-goals')"], ['학교 상징(CI)', "goSub('about','about-ci')"], ['교육과정', "goSub('about','about-curriculum')"], ['오시는 길', "goSub('about','about-map')"]] },
+            admission: { title: '위탁안내', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-blog-content')"]] },
+            gallery: { title: '교육활동', items: [['전체', "goGallery('전체')"], ['교과수업', "goGallery('교과수업')"], ['체험활동', "goGallery('체험활동')"], ['교내행사', "goGallery('교내행사')"]] },
+            schedule: { title: '학사일정', items: [] },
+            community: { title: '마음더하기 광장', items: [['학부모게시판', "goBoard('학부모게시판')"], ['학생게시판', "goBoard('학생게시판')"], ['교사게시판', "goBoard('교사게시판')"]] },
+            'post-view': { title: '학교 소식', items: [] }
+        };
+        function renderSubVisual(tabId) {
+            const page = SUB_PAGES[tabId === 'post-view' && SUB_PAGES[previousTab] ? previousTab : tabId];
+            if (!page) return;
+            document.getElementById('sub-title').textContent = page.title;
+            document.getElementById('sub-crumb').textContent = '홈 › ' + page.title;
+            document.getElementById('sub-tabs').innerHTML = tabId === 'post-view' ? '' : (page.items.length
+                ? `<div class="wrap">${page.items.map(([label, fn]) => `<button onclick="${fn}">${escapeHtml(label)}</button>`).join('')}</div>`
+                : '');
+        }
+
+        // ==================== 홈: 사진 슬라이드 ====================
+        // 학생 얼굴이 드러나지 않는 활동 사진만 씁니다 (학교 네이버 블로그 사진)
+        const PH = 'https://mblogthumb-phinf.pstatic.net/';
+        const HERO_SLIDES = [
+            { cap: '공주, 군산 역사문학기행', img: PH + 'MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w966' },
+            { cap: '제주도 수학여행', img: PH + 'MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w966' },
+            { cap: '동행더하기 · 흑백요리사', img: PH + 'MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w966' },
+            { cap: '동아리활동 · 바리스타부', img: PH + 'MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w966' },
+            { cap: '경주 수학여행', img: PH + 'MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w966' },
+            { cap: '생태환경교육 · 감자 심기', img: PH + 'MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w966' },
+            { cap: '동물친구교실', img: PH + 'MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w966' },
+            { cap: '진로체험활동 · 케이크 만들기', img: PH + 'MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w966' }
+        ];
+        function initHeroSlider() {
+            const hero = document.getElementById('hero');
+            if (!hero || hero.dataset.ready) return;
+            hero.dataset.ready = '1';
+            const copy = hero.querySelector('.copy');
+            const slides = HERO_SLIDES.map((s, i) => {
+                const el = document.createElement('div');
+                el.className = 'slide';
+                el.style.backgroundImage = `url("${s.img}")`;
+                hero.insertBefore(el, copy);
+                const probe = new Image();
+                probe.referrerPolicy = 'no-referrer';
+                probe.onload = () => { el.dataset.ok = '1'; };
+                probe.src = s.img;
+                return el;
+            });
+            const dotBox = hero.querySelector('.dots'), cap = hero.querySelector('.cap'), num = hero.querySelector('.num b'), pp = hero.querySelector('.pp');
+            hero.querySelector('.num em').textContent = String(slides.length).padStart(2, '0');
+            const dots = slides.map((_, i) => { const d = document.createElement('i'); d.onclick = () => go(i); dotBox.appendChild(d); return d; });
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let k = 0, timer = null, paused = reduce;
+            function go(n) {
+                const want = (n + slides.length) % slides.length;
+                if (n !== 0 && !slides[want].dataset.ok) { clearTimeout(timer); timer = setTimeout(() => go(n), 400); return; }
+                slides.forEach(s => s.classList.remove('prev'));
+                if (want !== k) slides[k].classList.add('prev');
+                slides[k].classList.remove('on'); dots[k].classList.remove('on');
+                k = want;
+                slides[k].classList.add('on'); void dots[k].offsetWidth; dots[k].classList.add('on');
+                cap.textContent = HERO_SLIDES[k].cap; num.textContent = String(k + 1).padStart(2, '0');
+                clearTimeout(timer);
+                if (!paused) timer = setTimeout(() => go(k + 1), 5000);
+            }
+            function setPaused(v) {
+                paused = v; hero.classList.toggle('paused', v);
+                pp.textContent = v ? '▶' : '❚❚'; pp.setAttribute('aria-label', v ? '재생' : '일시정지');
+            }
+            pp.onclick = () => { setPaused(!paused); if (!paused) go(k + 1); else clearTimeout(timer); };
+            setPaused(paused);
+            go(0);
+        }
+
+        // ==================== 홈: 탭 게시판 ====================
+        const HOME_BOARDS = [
+            { label: '학교소식', cats: ['교과수업', '체험활동', '교내행사'], more: () => showTab('gallery') },
+            { label: '학사일정', cats: ['학교일정'], more: () => showTab('schedule') },
+            { label: '학부모게시판', cats: ['학부모게시판'], more: () => goBoard('학부모게시판') }
+        ];
+        let homeBoardIdx = 0;
+        function dotDate(d) { return String(d || '').slice(0, 10).replace(/-/g, '.'); }
+        function setHomeBoard(i) { homeBoardIdx = i; renderHomeBoard(); }
+        function renderHomeBoard() {
+            const tabsEl = document.getElementById('home-board-tabs');
+            const bodyEl = document.getElementById('home-board-body');
+            if (!tabsEl || !bodyEl) return;
+            tabsEl.innerHTML = HOME_BOARDS.map((b, i) => `<button class="${i === homeBoardIdx ? 'on' : ''}" onclick="setHomeBoard(${i})">${b.label}</button>`).join('')
+                + `<button class="more" onclick="HOME_BOARDS[homeBoardIdx].more()">더보기 +</button>`;
+            const posts = allPosts.filter(p => HOME_BOARDS[homeBoardIdx].cats.includes(p.cat)).slice(0, 5);
+            if (!posts.length) { bodyEl.innerHTML = '<p class="py-10 text-center text-slate-400 text-sm">등록된 글이 없습니다.</p>'; return; }
+            const top = posts[0];
+            const d = String(top.date || '');
+            const isNew = d && (Date.now() - new Date(d.slice(0, 10)).getTime()) < 14 * 864e5;
+            bodyEl.innerHTML = `
+                <div class="top1" onclick="viewPost('${escapeHtml(top.id)}')">
+                    <div class="date"><b>${escapeHtml(d.slice(8, 10) || '·')}</b><span>${escapeHtml(dotDate(d).slice(0, 7))}</span></div>
+                    <div><h3><span>${escapeHtml(top.title)}</span>${isNew ? '<em>N</em>' : ''}</h3><p>${escapeHtml(top.summary || '')}</p></div>
+                </div>
+                <ul class="hlist">${posts.slice(1).map(p => `<li><button onclick="viewPost('${escapeHtml(p.id)}')">${escapeHtml(p.title)}</button><span>${escapeHtml(dotDate(p.date))}</span></li>`).join('')}</ul>`;
+        }
+
+        // ==================== 홈: 포토갤러리 ====================
+        const HOME_GALLERY = [
+            { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: PH + 'MjAyNjEwMDZfMjg4/MDAxNzkxMjQ2NjQ2NjA2.nfsfwiQy6FJyGcI844ZjaTPl1YwAUDx9ELH91bkHba8g.qZADlWobwIQQrhLfsPDVWGqHtMdNOYoKwnuPQUayOL8g.JPEG/SE-e22e12a2-c02c-4488-873a-39313464b6f4.jpg?type=w800' },
+            { id: '224432719104', cap: '바리스타부', img: PH + 'MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w800' },
+            { id: '224432660939', cap: '피아노부', img: PH + 'MjAyNjEwMDZfMjA4/MDAxNzkxMjQ4MjI4MDA2.TGJmzvRPUbbfFMwNOym3v2_6IwCb_FpXQTToYy7QEUYg.P5SX8IAZBEyGLtXx1NSH0Oq0MKV0N4_kvS3FEMp0C_Eg.JPEG/SE-e3e418e9-268d-4a0e-b9f5-de5fb203ec10.jpg?type=w800' },
+            { id: '224305523313', cap: '제주도 수학여행', img: PH + 'MjAyNjA2MDRfMjgw/MDAxNzgwNTM2NzczMTEx.VT0uiazdsHHXgg3ICwX9MMAck3EK_iilRgxqePKrdbgg.rhUasDzghYErCDsIsG5BW5HrPrOnJDgtfdSCc_qGu00g.JPEG/KakaoTalk_20260520_113038359_13.jpg?type=w800' },
+            { id: '224508293548', cap: '학교 음원 발매', img: PH + 'MjAyNjEyMDhfNjMg/MDAxNzk2Njk1Mzc2MDEz.Nfh8LZ52XY01orxgWSwp1eiGMoVfQcfkeaQGzD7kHlUg.X8lYOZ5ErWLI4rSaE_HruWsZS_VA_055lQ2nYzxwCEog.PNG/%EC%9D%8C%EC%9B%90_%ED%91%9C%EC%A7%80(%EC%8B%A0%EC%86%8C%EC%97%B0).png?type=w800' }
+        ];
+        function renderHomeGallery() {
+            const el = document.getElementById('home-gallery');
+            if (!el) return;
+            el.innerHTML = HOME_GALLERY.map(g => `<button style="background-image:url('${g.img}')" onclick="viewPost('${g.id}')"><span>${escapeHtml(g.cap)}</span></button>`).join('');
         }
         let allPosts = [];
         let galleryFilter = '전체';
@@ -673,7 +1062,7 @@
             footerText: '개교연도: 2018년 | 중·고등학교 통합과정 치유형 대안학교',
 
             // 2. 홈 화면 슬로건 & 3대 카드
-            heroBadge: '중·고등학교 통합과정 치유형 대안학교 (운영주체: 인천바오로의원)',
+            heroBadge: '중·고등학교 통합과정 치유형 대안학교',
             heroTitle: '사랑과 존중으로 마음을 치유하고\n함께 성장하는 행복한 배움터',
             heroSub: '학생 개개인에게 최적화된 정신과적 치유와 소집단 정서 지지 프로그램을 통해 배움의 기쁨과 일상의 회복을 돕습니다.',
             card1Title: '맞춤형 치유 교육과정',
@@ -720,7 +1109,7 @@
             admissionNotes: "2. <입학조사서> 작성 시, 3장부터는 개인정보활용에 대한 동의가 필요합니다.\n작성하신 <입학조사서>는 오직 위탁 여부에 필요한 학생 이해 자료로만 사용되며\n위탁 취소 시, 파기 처리됨을 알려드립니다.\n\n3. 메일 제목은 \"[위탁신청] OO학교 김OO\"으로 작성해 주시고,\n메일 발송 후 마음더하기학교로 확인 전화 부탁드립니다.\n\n4. 2026학년도 <입학조사서>는 3월 3일 (화)부터 발송해주신 순번대로 면담을 진행하며,\n면담 일정은 개별적으로 안내드립니다.\n\n*****필독 사항) 작년 면담지를 사용하실 경우 위탁 신청에 불이익이 있을 수 있으니\n파일명을 반드시 확인해주시기 바랍니다.\n또한, 모든 서류는 반드시 본인이 자필로 작성해주시고\n(대필하지 마세요.)\n올바르게 스캔하여 보내주신 서류 또는 직접 제출한 서류만 접수되니\n유의해주시기 바랍니다.\n\n학교 메일 주소: mdlove503@naver.com\n\n문의사항 : 032-503-7080~4",
 
             // 5. 수업·행사활동 탭
-            galleryTitle: '수업·행사활동',
+            galleryTitle: '교육활동',
             galleryDesc: '네이버 블로그와 홈페이지의 교과수업, 체험활동, 교내행사 이야기를 사진과 글 그대로 전해드립니다.',
 
             // 6. 월간 학사일정 탭
@@ -748,7 +1137,7 @@
 
             // 1. 홈 화면 슬로건 & 3대 카드
             if (document.getElementById('hero-badge')) document.getElementById('hero-badge').textContent = c.heroBadge;
-            if (document.getElementById('hero-title')) document.getElementById('hero-title').innerHTML = escapeHtml(c.heroTitle).replace(/\n/g, '<br>');
+            if (document.getElementById('hero-title')) document.getElementById('hero-title').innerHTML = escapeHtml(c.heroTitle).replace(/\n/g, ' <br>');
             if (document.getElementById('hero-sub')) document.getElementById('hero-sub').textContent = c.heroSub;
 
             if (document.getElementById('card1-title')) document.getElementById('card1-title').textContent = c.card1Title;
@@ -1036,10 +1425,14 @@
         }
 
         function renderHomeRecent() {
-            const galleryPosts = allPosts.filter(p => ['교과수업', '체험활동', '교내행사'].includes(p.cat)).slice(0, 6);
+            const galleryPosts = allPosts.filter(p => ['교과수업', '체험활동', '교내행사'].includes(p.cat)).slice(0, 4);
             const container = document.getElementById('home-recent-posts');
             if (!container) return;
-            container.innerHTML = galleryPosts.map(p => renderCardHtml(p)).join('');
+            container.innerHTML = galleryPosts.map(p => `
+                <article class="nc" onclick="viewPost('${escapeHtml(p.id)}')">
+                    <img src="${escapeHtml(p.thumb || '')}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer">
+                    <div><small>${escapeHtml(p.cat)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.summary || '')}</p><time>${escapeHtml(dotDate(p.date))}</time></div>
+                </article>`).join('');
             safeIcons();
         }
 
@@ -1334,6 +1727,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             applySiteConfig();
             initData();
+            initHeroSlider();
+            renderHomeGallery();
             showTab('home');
             renderHomeRecent();
             renderGallery();
@@ -1356,6 +1751,7 @@
                 initData(posts);
                 renderSchedule();
                 renderCommunity();
+                renderHomeBoard();
 
                 const linkedPost = posts.find(post => location.hash === '#' + post.id);
                 if (linkedPost && currentTab === 'home') {
