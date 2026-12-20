@@ -1887,7 +1887,13 @@
         }
 
         function renderHomeRecent() {
-            const galleryPosts = allPosts.filter(p => ['교과수업', '체험활동', '교내행사'].includes(p.cat)).slice(0, 4);
+            let galleryPosts = allPosts.filter(p => ['교과수업', '체험활동', '교내행사'].includes(p.cat)).slice(0, 4);
+            // site-config.js 의 homeStories 가 있으면 그 글들을 홈에 보여 줌 (글 자체는 그대로, 홈에서 쓰는 사진만 따로 고름)
+            const picked = (getSiteConfig().homeStories || []).map(s => {
+                const post = allPosts.find(p => String(p.id) === String(s.id));
+                return post ? { ...post, thumb: s.img || post.thumb } : null;
+            }).filter(Boolean);
+            if (picked.length) galleryPosts = picked.slice(0, 4);
             const container = document.getElementById('home-recent-posts');
             if (!container) return;
             container.innerHTML = galleryPosts.map(p => `

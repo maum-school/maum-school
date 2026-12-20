@@ -203,6 +203,17 @@ const SITE_CONFIG = {
         { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w800' },
         { id: '224305523313', cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w800' }
     ],
+    /* ---------- 홈 "학교 이야기" (홈 아래쪽 최근 소식 4칸) ----------
+     * 비워 두면 교육활동 최신 글 4개가 첫 사진과 함께 나옵니다. 아래처럼 적으면 그 글들이 나오고, img 로 홈에서만 쓸 사진을 고를 수 있습니다.
+     * (글 자체와 교육활동 목록의 사진은 바뀌지 않습니다. 학생이 나오지 않는 사진을 골라 주세요.)
+     *   id: 블로그 글 번호, img: 홈에서 쓸 사진 주소(생략하면 글의 대표 사진) */
+    homeStories: [
+        { id: '224508293548' },   // 2026 학교 음원 <나의 엔딩> 발매 (일러스트)
+        { id: '224456548510', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w800' },   // 2026 공주, 군산 역사문학기행
+        { id: '224237897982', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w800' },   // 2026 생태환경교육_감자 심기
+        { id: '224432736072', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w800' }   // 2026 동물친구교실
+    ],
+
     /* ---------- 목록·글 대표 이미지 ----------
      * 교육활동 목록과 홈 "학교 이야기"의 글 대표 이미지는 블로그 글의 본문 첫 사진을 그대로 씁니다(글 내용은 건드리지 않습니다).
      * 홈 맨 위 사진 슬라이드(heroSlides)와 홈 포토갤러리(homeGallery)는 학생이 나오지 않는 사진만 쓰도록 위에서 따로 관리합니다.
