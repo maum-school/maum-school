@@ -985,15 +985,15 @@
                 </div>
                 <div class="mt-4 md:mt-0 flex items-center gap-3">
                     <div class="relative">
-                        <input id="gallery-search" type="text" placeholder="제목/내용 검색…" oninput="onGallerySearch(this.value)"
-                            class="text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 w-44">
-                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+                        <input id="gallery-search" type="search" aria-label="제목·내용 검색" placeholder="제목·내용 검색 (예: 역사문학기행)" oninput="onGallerySearch(this.value)"
+                            class="text-sm px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-500 w-64 max-w-full">
                     </div>
-                    <span id="gallery-count" class="text-xs text-slate-500"></span>
+                    <span id="gallery-count" class="text-sm text-slate-600" aria-live="polite"></span>
                 </div>
             </div>
 
-            <div id="gallery-filters" class="flex flex-wrap gap-2 mb-8"></div>
+            <div id="gallery-filters" class="flex flex-wrap gap-2 mb-3"></div>
+            <div id="gallery-years" class="flex flex-wrap gap-2 mb-8" role="group" aria-label="연도 선택"></div>
             <div id="gallery-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             
             <div id="gallery-more-wrap" class="mt-10 text-center hidden">
@@ -1084,6 +1084,11 @@
                     <span class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i> 다음글</span>
                     <span id="pv-next-title" class="font-medium text-slate-800 truncate ml-4 flex-grow text-right"></span>
                 </div>
+            </div>
+
+            <div id="pv-related" class="mb-8" hidden>
+                <h4 class="font-bold text-base text-slate-900 mb-4">함께 보면 좋은 이야기</h4>
+                <div id="pv-related-list" class="grid sm:grid-cols-3 gap-4"></div>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-6">
@@ -1206,6 +1211,7 @@
             if (window.lucide) {
                 safeIcons();
             }
+            if (tabId !== 'post-view' && typeof BASE_TITLE === 'string') document.title = BASE_TITLE;
             window.scrollTo({ top: 0, behavior: 'auto' });
             onHeaderScroll();
         }
@@ -1376,6 +1382,7 @@
         let allPosts = [];
         let galleryFilter = '전체';
         let gallerySearch = '';
+        let galleryYear = '전체';
         let galleryPage = 1;
         const GALLERY_PAGE_SIZE = 12;
 
@@ -1475,9 +1482,31 @@
         }
 
         // ---------- 상세 뷰어 및 포스트 렌더링 ----------
-        function viewPost(postId) {
+        // 목록에서 글을 열기 직전의 화면·스크롤 위치 (목록으로 돌아올 때 복원)
+        let listState = null;
+        let BASE_TITLE = document.title;
+
+        // 함께 보면 좋은 글: 같은 분류 + 제목의 같은 낱말 + 같은 해 + 가까운 날짜
+        const REL_STOP = new Set(['마음더하기', '학교', '활동', '진행', '수업', '체험', '행사', '교내', '교과', '1학기', '2학기']);
+        function titleTokens(t) {
+            return new Set(String(t || '').split(/[^0-9A-Za-z가-힣]+/).filter(w => w.length >= 2 && !/^\d+$/.test(w) && !REL_STOP.has(w)));
+        }
+        function relatedPosts(post, n = 3) {
+            const tk = titleTokens(post.title), year = String(post.date || '').slice(0, 4), t0 = new Date(String(post.date || '').slice(0, 10)).getTime() || 0;
+            return allPosts.filter(p => String(p.id) !== String(post.id) && p.cat === post.cat).map(p => {
+                let s = 0;
+                titleTokens(p.title).forEach(w => { if (tk.has(w)) s += 5; });
+                if (String(p.date || '').slice(0, 4) === year) s += 1;
+                const dt = Math.abs((new Date(String(p.date || '').slice(0, 10)).getTime() || 0) - t0) / 864e5;
+                return { p, s: s - Math.min(dt, 3650) / 3650 };
+            }).sort((a, b) => b.s - a.s).slice(0, n).map(x => x.p);
+        }
+
+        function viewPost(postId, fromRoute) {
             const post = allPosts.find(p => String(p.id) === String(postId));
             if (!post) return;
+            const wasPost = currentTab === 'post-view';
+            if (!wasPost) listState = { tab: currentTab, y: window.scrollY };
 
             document.getElementById('pv-category').textContent = post.cat || '소식';
             document.getElementById('pv-title').textContent = post.title;
@@ -1531,12 +1560,43 @@
                 </li>
             `).join('') || '<li class="py-3 text-slate-400 text-xs">다른 글이 없습니다.</li>';
 
+            const rel = relatedPosts(post), relWrap = document.getElementById('pv-related');
+            relWrap.hidden = !rel.length;
+            document.getElementById('pv-related-list').innerHTML = rel.map(p => renderCardHtml(p)).join('');
+
             showTab('post-view');
+            document.title = `${post.title} | 마음더하기학교`;
+            // 주소에 글 번호를 남겨 공유·새로고침·뒤로가기가 되게 함 (글 사이 이동은 기록을 쌓지 않음)
+            if (!fromRoute) {
+                const url = `#p/${encodeURIComponent(post.id)}`;
+                if (wasPost) history.replaceState({ post: post.id }, '', url);
+                else history.pushState({ post: post.id }, '', url);
+            }
         }
 
         function backFromPostView() {
-            showTab(previousTab === 'post-view' ? 'gallery' : previousTab);
+            if (history.state && history.state.post) history.back();
+            else restoreList();
         }
+        function restoreList() {
+            if (/^#p\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // 주소로 바로 들어온 경우 주소 정리
+            const t = listState && listState.tab !== 'post-view' ? listState.tab : 'gallery';
+            const y = listState ? listState.y : 0;
+            showTab(t);
+            const jump = () => window.scrollTo({ top: y, behavior: 'instant' });
+            jump(); setTimeout(jump, 120); // 한 번 더: 이미지 자리 계산이 끝난 뒤 위치 보정
+        }
+        function openPostFromHash() {
+            const m = location.hash.match(/^#p\/(.+)$/);
+            if (!m || currentTab === 'post-view') return;
+            const id = decodeURIComponent(m[1]);
+            if (allPosts.some(p => String(p.id) === id)) viewPost(id, true);
+        }
+        window.addEventListener('popstate', () => {
+            const m = location.hash.match(/^#p\/(.+)$/);
+            if (m) viewPost(decodeURIComponent(m[1]), true);
+            else if (currentTab === 'post-view') restoreList();
+        });
 
         function renderPostBlocks(blocks) {
             if (!blocks || !blocks.length) return '<p class="text-slate-400 text-center py-10">내용이 없습니다.</p>';
@@ -1736,6 +1796,25 @@
             galleryPage = 1;
             renderGallery();
         }
+        function setGalleryYear(y) {
+            galleryYear = y;
+            galleryPage = 1;
+            renderGallery();
+        }
+        // 제목·요약·본문 글자를 합친 검색용 글 (처음 한 번만 만들어 둠)
+        function postSearchText(p) {
+            if (p._q === undefined) {
+                const body = (p.blocks || []).map(b => b.t === 'paragraphs' ? (b.paras || []).map(x => x.text || '').join(' ') : (b.v && typeof b.v === 'string' && b.t === 'text' ? b.v : '')).join(' ');
+                p._q = `${p.title || ''} ${p.summary || ''} ${body}`.toLowerCase();
+            }
+            return p._q;
+        }
+        function matchesQuery(p, q) {
+            if (!q) return true;
+            const t = postSearchText(p);
+            return q.split(/\s+/).filter(Boolean).every(w => t.includes(w)); // 여러 단어는 모두 포함된 글
+        }
+        const GALLERY_CATS_LIST = ['교과수업', '체험활동', '교내행사'];
 
         function loadMoreGallery() {
             galleryPage++;
@@ -1748,24 +1827,32 @@
                     ? allPosts.filter(p => ['교과수업', '체험활동', '교내행사'].includes(p.cat)).length
                     : allPosts.filter(p => p.cat === c).length;
                 const active = c === galleryFilter;
-                return `<button onclick="setGalleryCategory('${c}')" class="px-4 py-2 rounded-full text-xs font-semibold transition border ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'}">
+                return `<button onclick="setGalleryCategory('${c}')" aria-pressed="${active}" class="px-4 py-2 min-h-[40px] rounded-full text-sm font-semibold transition border ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'}">
                     ${c} <span class="ml-1 opacity-75">${count}</span>
                 </button>`;
             }).join('');
 
-            let filtered = allPosts.filter(p => {
-                const isGalleryCat = ['교과수업', '체험활동', '교내행사'].includes(p.cat);
-                if (!isGalleryCat) return false;
-                if (galleryFilter !== '전체' && p.cat !== galleryFilter) return false;
-                if (gallerySearch && !p.title.toLowerCase().includes(gallerySearch) && !p.summary.toLowerCase().includes(gallerySearch)) return false;
-                return true;
-            });
+            // 연도 선택 줄: 분류·검색 조건에 맞는 글의 연도별 개수 (연도 자체는 제외하고 센다)
+            const base = allPosts.filter(p => GALLERY_CATS_LIST.includes(p.cat)
+                && (galleryFilter === '전체' || p.cat === galleryFilter)
+                && matchesQuery(p, gallerySearch));
+            const yearCount = {};
+            base.forEach(p => { const y = String(p.date || '').slice(0, 4); if (y) yearCount[y] = (yearCount[y] || 0) + 1; });
+            const years = Object.keys(yearCount).sort().reverse();
+            if (galleryYear !== '전체' && !yearCount[galleryYear]) galleryYear = '전체';
+            document.getElementById('gallery-years').innerHTML = years.length ? ['전체', ...years].map(y => {
+                const n = y === '전체' ? base.length : yearCount[y];
+                const on = y === galleryYear;
+                return `<button type="button" aria-pressed="${on}" onclick="setGalleryYear('${y}')" class="px-3.5 py-2 min-h-[40px] rounded-full text-sm font-semibold border transition ${on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}">${y === '전체' ? '전체 연도' : y + '년'} <span class="opacity-70">${n}</span></button>`;
+            }).join('') : '';
 
-            document.getElementById('gallery-count').textContent = `총 ${filtered.length}개의 이야기`;
+            let filtered = base.filter(p => galleryYear === '전체' || String(p.date || '').slice(0, 4) === galleryYear);
+
+            document.getElementById('gallery-count').textContent = (gallerySearch || galleryYear !== '전체' ? '조건에 맞는 이야기 ' : '총 ') + `${filtered.length}개`;
 
             const currentSlice = filtered.slice(0, galleryPage * GALLERY_PAGE_SIZE);
             const listEl = document.getElementById('gallery-list');
-            listEl.innerHTML = currentSlice.map(p => renderCardHtml(p)).join('') || '<div class="col-span-full text-center py-20 text-slate-400">등록된 게시글이 없습니다.</div>';
+            listEl.innerHTML = currentSlice.map(p => renderCardHtml(p)).join('') || '<div class="col-span-full text-center py-20 text-slate-500 text-base">조건에 맞는 이야기가 없습니다.<br>검색어나 연도를 바꿔 보세요.</div>';
 
             const moreWrap = document.getElementById('gallery-more-wrap');
             if (filtered.length > currentSlice.length) {
@@ -1782,7 +1869,7 @@
             const thumbUrl = p.thumb || '';
             const catBadge = p.cat === '교과수업' ? 'bg-slate-900 text-white' : (p.cat === '체험활동' ? 'bg-blue-600 text-white' : 'bg-indigo-600 text-white');
             return `
-                <article onclick="viewPost('${p.id}')" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer flex flex-col relative">
+                <article onclick="viewPost('${p.id}')" tabindex="0" role="link" aria-label="${escapeHtml(p.title)}" onkeydown="if(event.key==='Enter'){viewPost('${p.id}')}" class="group focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-300bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer flex flex-col relative">
                     ${p.pinned ? '<span class="absolute top-3 right-3 z-10 bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow">📌 공지</span>' : ''}
                     <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
                         ${thumbUrl ? `<img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer"
@@ -1791,8 +1878,8 @@
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
                         <h3 class="font-bold text-base text-slate-900 mb-2 line-clamp-2 group-hover:text-blue-700 transition">${escapeHtml(p.title)}</h3>
-                        <p class="text-xs text-slate-500 line-clamp-3 mb-4 leading-relaxed flex-grow">${escapeHtml(p.summary || '')}</p>
-                        <div class="text-[11px] text-slate-400 flex justify-between pt-3 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 line-clamp-3 mb-4 leading-relaxed flex-grow">${escapeHtml(p.summary || '')}</p>
+                        <div class="text-xs text-slate-500 flex justify-between pt-3 border-t border-slate-100">
                             <span>${escapeHtml(p.author || '마음더하기학교')}</span>
                             <span>${p.date || ''}</span>
                         </div>
@@ -2148,6 +2235,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             applySiteConfig();
+            BASE_TITLE = document.title;
             enableDayPage();
             renderVideoSection();
             initData();
@@ -2160,6 +2248,7 @@
             renderCommunity();
             renderAdmissionContent();
             renderAdmissionDocs();
+            openPostFromHash();
             safeIcons();
             loadSchoolPosts();
         });
@@ -2177,6 +2266,7 @@
                 renderSchedule();
                 renderCommunity();
                 renderHomeBoard();
+                openPostFromHash();
 
                 const linkedPost = posts.find(post => location.hash === '#' + post.id);
                 if (linkedPost && currentTab === 'home') {
