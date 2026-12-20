@@ -611,6 +611,8 @@
 
         /* 대표 이미지가 없을 때의 기본 표지 */
         .noimg { width:100%; height:100%; min-height:100%; background:var(--c-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232058A8' fill-opacity='.35'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/56px no-repeat; }
+        .noimg { display:flex; align-items:center; justify-content:center; }
+        .noimg span { font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--c-primary); opacity:.55; padding-top:72px; }
         .nc .noimg { min-height:120px; }
 
         /* 모바일 하단 고정 바 */
@@ -1825,11 +1827,17 @@
                 }).catch(() => {});
             });
         }
+        // 목록·홈 대표 이미지. 학생 보호 정책(thumbPolicy 'safeOnly', 기본): 블로그 글은 직접 지정했거나 safeThumbs 에 있는 글만 사진을 보이고,
+        // 나머지는 사진 없이 표지로 대신함 (글을 열었을 때의 본문 사진은 블로그 원문 그대로)
         function resolveThumb(p) {
-            const o = (getSiteConfig().thumbOverrides || {})[String(p.id)];
+            const c = getSiteConfig(), o = (c.thumbOverrides || {})[String(p.id)];
             if (typeof o === 'string') return o;
-            if (typeof o === 'number') return postPhotos(p)[o - 1] || p.thumb || '';
+            if (typeof o === 'number') return postPhotos(p)[o - 1] || '';
+            if (p._blog && c.thumbPolicy !== 'all' && !(c.safeThumbs || []).map(String).includes(String(p.id))) return '';
             return p.thumb || '';
+        }
+        function coverHtml(p) {
+            return `<div class="noimg" aria-hidden="true"><span>${escapeHtml(p.cat || '')}</span></div>`;
         }
 
         function initData(schoolPosts = []) {
@@ -1870,6 +1878,7 @@
                 }))
             ];
 
+            blogPosts.forEach(p => { p._blog = true; });
             allPosts = [...schoolPosts, ...fileCustom, ...blogPosts];
             // 대표 이미지: site-config.js 의 thumbOverrides 가 있으면 우선, 없으면 수집된 첫 사진
             allPosts.forEach(p => { p.thumb = resolveThumb(p); });
@@ -1883,7 +1892,7 @@
             if (!container) return;
             container.innerHTML = galleryPosts.map(p => `
                 <article class="nc" onclick="viewPost('${escapeHtml(p.id)}')">
-                    ${p.thumb ? `<img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="noimg" aria-hidden="true"></div>'}
+                    ${p.thumb ? `<img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer">` : coverHtml(p)}
                     <div><small>${escapeHtml(p.cat)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.summary || '')}</p><time>${escapeHtml(dotDate(p.date))}</time></div>
                 </article>`).join('');
             safeIcons();
@@ -1978,11 +1987,11 @@
             const thumbUrl = p.thumb || '';
             const catBadge = p.cat === '교과수업' ? 'bg-slate-900 text-white' : (p.cat === '체험활동' ? 'bg-blue-600 text-white' : 'bg-indigo-600 text-white');
             return `
-                <article onclick="viewPost('${p.id}')" tabindex="0" role="link" aria-label="${escapeHtml(p.title)}" onkeydown="if(event.key==='Enter'){viewPost('${p.id}')}" class="group focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-300bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer flex flex-col relative">
+                <article onclick="viewPost('${p.id}')" tabindex="0" role="link" aria-label="${escapeHtml(p.title)}" onkeydown="if(event.key==='Enter'){viewPost('${p.id}')}" class="group focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-300 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer flex flex-col relative">
                     ${p.pinned ? '<span class="absolute top-3 right-3 z-10 bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow">📌 공지</span>' : ''}
                     <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
                         ${thumbUrl ? `<img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer"
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">` : '<div class="noimg" aria-hidden="true"></div>'}
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">` : coverHtml(p)}
                         <span class="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full shadow ${catBadge}">${escapeHtml(p.cat)}</span>
                     </div>
                     <div class="p-5 flex flex-col flex-grow">

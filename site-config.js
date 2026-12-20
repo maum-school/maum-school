@@ -191,19 +191,26 @@ const SITE_CONFIG = {
         { cap: '공주, 군산 역사문학기행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w966' },
         { cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w966' },
         { cap: '동행더하기 · 흑백요리사', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w966' },
-        { cap: '동아리활동 · 바리스타부', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w966' },
         { cap: '경주 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w966' },
         { cap: '생태환경교육 · 감자 심기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w966' },
         { cap: '동물친구교실', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w966' },
         { cap: '진로체험활동 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w966' }
     ],
     homeGallery: [
-        { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjg4/MDAxNzkxMjQ2NjQ2NjA2.nfsfwiQy6FJyGcI844ZjaTPl1YwAUDx9ELH91bkHba8g.qZADlWobwIQQrhLfsPDVWGqHtMdNOYoKwnuPQUayOL8g.JPEG/SE-e22e12a2-c02c-4488-873a-39313464b6f4.jpg?type=w800' },
-        { id: '224432719104', cap: '바리스타부', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w800' },
-        { id: '224432660939', cap: '피아노부', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjA4/MDAxNzkxMjQ4MjI4MDA2.TGJmzvRPUbbfFMwNOym3v2_6IwCb_FpXQTToYy7QEUYg.P5SX8IAZBEyGLtXx1NSH0Oq0MKV0N4_kvS3FEMp0C_Eg.JPEG/SE-e3e418e9-268d-4a0e-b9f5-de5fb203ec10.jpg?type=w800' },
-        { id: '224305523313', cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMjgw/MDAxNzgwNTM2NzczMTEx.VT0uiazdsHHXgg3ICwX9MMAck3EK_iilRgxqePKrdbgg.rhUasDzghYErCDsIsG5BW5HrPrOnJDgtfdSCc_qGu00g.JPEG/KakaoTalk_20260520_113038359_13.jpg?type=w800' },
-        { id: '224508293548', cap: '학교 음원 발매', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDhfNjMg/MDAxNzk2Njk1Mzc2MDEz.Nfh8LZ52XY01orxgWSwp1eiGMoVfQcfkeaQGzD7kHlUg.X8lYOZ5ErWLI4rSaE_HruWsZS_VA_055lQ2nYzxwCEog.PNG/%EC%9D%8C%EC%9B%90_%ED%91%9C%EC%A7%80(%EC%8B%A0%EC%86%8C%EC%97%B0).png?type=w800' }
+        { id: '224508293548', cap: '학교 음원 발매', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDhfNjMg/MDAxNzk2Njk1Mzc2MDEz.Nfh8LZ52XY01orxgWSwp1eiGMoVfQcfkeaQGzD7kHlUg.X8lYOZ5ErWLI4rSaE_HruWsZS_VA_055lQ2nYzxwCEog.PNG/%EC%9D%8C%EC%9B%90_%ED%91%9C%EC%A7%80(%EC%8B%A0%EC%86%8C%EC%97%B0).png?type=w800' },
+        { id: '224237897982', cap: '생태환경교육 · 감자 심기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w800' },
+        { id: '224432736072', cap: '동물친구교실', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w800' },
+        { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w800' },
+        { id: '224305523313', cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w800' }
     ],
+    /* ---------- 학생 사진 보호 (목록·홈 대표 이미지) ----------
+     * 치료를 받는 학생들이 다니는 학교이므로, 목록·홈의 대표 이미지는 기본으로 사진을 보여 주지 않고 표지로 대신합니다.
+     * 사진이 나오는 글은 아래 둘 중 하나에 들어 있는 글뿐입니다. 학생이 알아볼 수 있게 나온 사진은 넣지 마세요.
+     *   safeThumbs     : 블로그의 대표 사진이 그림·음식·풍경·포스터라서 그대로 써도 되는 글 번호
+     *   thumbOverrides : (아래) 다른 사진으로 직접 지정한 글
+     * thumbPolicy 를 'all' 로 바꾸면 예전처럼 모든 글에 첫 사진을 보여 줍니다(권장하지 않음). */
+    thumbPolicy: 'safeOnly',
+    safeThumbs: ['224508293548', '224103353495', '223642702286', '223627115599', '223570457530', '223453384483', '223474358496'],
 
     /* ---------- 대표 이미지 직접 지정 ----------
      * 블로그 글의 대표 이미지는 기본적으로 "본문의 첫 번째 사진"입니다.
@@ -213,10 +220,15 @@ const SITE_CONFIG = {
      *   '글번호': ''          → 사진 없이 기본 표지 사용
      * 학생 얼굴이 크게 나온 사진은 피해 주세요.                                  */
     thumbOverrides: {
-        // 2026 공주, 군산 역사문학기행 (첫 사진이 간식 사진이라 단체 사진으로 교체, 사진 공개 범위는 학교 확인 필요)
-        '224456548510': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTkx/MDAxNzkzMTU5MjgzMDc5.AtNjG2OqIHAL-OIq1cUniPigO2BoojoYFGNs9LC9TWUg.r1c25_CwPovL21G3eCFPWOQ72BtTd5aYguzb2FCrFAIg.JPEG/SE-a25a012e-941b-423c-8071-e238498906e8.jpg?type=w800'
+        // 학생이 나오지 않는 사진으로 지정한 글 (제목 옆은 글 설명)
+        '224456548510': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w800',   // 2026 공주, 군산 역사문학기행
+        '224305523313': 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w800',   // 2026 제주도 수학여행
+        '224222250318': 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w800',   // 2026 동행더하기_흑백요리사
+        '223871752745': 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w800',   // 2025 경주 수학여행
+        '224237897982': 'https://mblogthumb-phinf.pstatic.net/MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w800',   // 2026 생태환경교육_감자 심기
+        '224432736072': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w800',   // 2026 동물친구교실
+        '224432636502': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w800'    // 2026 진로체험활동_케이크 만들기
     },
-
     /* ---------- 학교 홍보영상 (30~60초) ----------
      * enabled 를 true 로 바꾸고 아래를 채우면 홈 화면에 영상 구역이 나타납니다.
      * enabled 가 false 이거나 src 가 비어 있으면 구역 자체가 보이지 않습니다.
