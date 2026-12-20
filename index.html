@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 네이버 블로그 이미지 및 스티커 CDN 핫링크 차단 방지 -->
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" content="#2058A8">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <title id="site-head-title">마음더하기학교 | 인천광역시교육청 지정 치유형 대안교육 위탁교육기관</title>
     <meta name="google-site-verification" content="KyPwlHrFi5tZgrzQSSKNlEJ3c9MLoE7a1IRc3ekPr78" />
     <meta name="naver-site-verification" content="8b891f1487f35bf13ad1abf1b2354ed1a3b7a34b" />
@@ -20,14 +20,17 @@
     <meta property="og:description" content="인천광역시교육청 지정 치유형 대안교육 위탁교육기관 마음더하기학교입니다. 중·고등학교 통합과정으로 정서 지지와 치유, 위탁절차와 입학조사서 서식, 학사일정을 안내합니다. 운영주체: 인천바오로의원.">
     <meta property="og:url" content="https://mdschool.or.kr/">
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="마음더하기학교 | 인천광역시교육청 지정 치유형 대안교육 위탁교육기관">
+    <meta name="twitter:description" content="학교에 가는 내일이, 다시 기다려질 수 있도록. 중·고등학교 통합과정 위탁교육기관 마음더하기학교입니다.">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://mdschool.or.kr/#school","name":"마음더하기학교","alternateName":"마음더하기학교 인천시교육청 지정 치유형 위탁교육기관","url":"https://mdschool.or.kr/","description":"인천광역시교육청 지정 치유형 대안교육 위탁교육기관. 중·고등학교 통합과정.","foundingDate":"2018","telephone":"+82-32-503-7080","faxNumber":"+82-32-503-7087","email":"mdlove503@naver.com","inLanguage":"ko-KR","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"인천광역시","addressLocality":"부평구","streetAddress":"부흥로 329, 로얄프라자 2층 (부평동)"},"parentOrganization":{"@type":"Organization","name":"인천바오로의원"},"sameAs":["https://blog.naver.com/mdlove503"]}</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Pretendard 한글 웹폰트 -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <!-- 아이콘 (Lucide Icons) -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>tailwind.config = { theme: { extend: { colors: { blue: { 50:"#EEF3FB",100:"#D9E5F6",200:"#B5CBEC",300:"#88A9DC",400:"#5A86C9",500:"#3A6BB8",600:"#1F57A8",700:"#194A8F",800:"#163F7C",900:"#112F5C" } } } } };</script>
+    <!-- (글자 조각 단위로 필요한 부분만 내려받는 dynamic-subset 판, font-display: swap) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+    <!-- 아이콘 (Lucide Icons) — 버전 고정(변경되어도 화면이 바뀌지 않도록), 화면 그리기를 막지 않도록 defer -->
+    <script src="https://unpkg.com/lucide@1.94.0/dist/umd/lucide.min.js" defer></script>
+    <script>tailwind.config = { theme: { extend: { colors: { blue: { 50:"#EEF3FB",100:"#D9E5F6",200:"#B5CBEC",300:"#88A9DC",400:"#5A86C9",500:"#3A6BB8",600:"#2058A8",700:"#194A8F",800:"#163F7C",900:"#112F5C" } } } } };</script>
     <style>
         body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; scroll-behavior: smooth; }
         .tab-content { display: none; }
@@ -36,8 +39,6 @@
         
         /* 네이버 블로그 스마트에디터 스타일 본문 */
         /* 네이버 블로그 스마트에디터 ONE 완벽 클론 스타일 (100% 규격 일치) */
-        @import url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css');
-
         .se-post-content {
             font-family: 'NanumSquare', 'Pretendard', -apple-system, sans-serif;
             line-height: 1.8;
@@ -1153,6 +1154,26 @@
         let previousTab = 'home';
 
         // ==================== 탭 전환 및 네비게이션 제어 ====================
+        // 화면(탭)마다 브라우저 탭 제목·검색 설명을 맞춰 줌 (홈은 처음 값 그대로)
+        const TAB_META = {
+            about: ['학교소개', '마음더하기학교의 교육 목표와 운영 방향, 오시는 길을 안내합니다.'],
+            admission: ['위탁안내', '위탁교육 상담·절차와 입학조사서 서식을 안내합니다. 위탁은 원적교를 통해 진행됩니다.'],
+            faq: ['자주 묻는 질문', '위탁 상담과 입학조사서 작성에 대해 자주 묻는 질문입니다.'],
+            day: ['우리 학교의 하루', '마음더하기학교의 하루 일과를 안내합니다.'],
+            gallery: ['교육활동', '교과수업·체험활동·교내행사 이야기를 사진과 함께 소개합니다.'],
+            schedule: ['학사일정', '마음더하기학교의 학사일정을 안내합니다.'],
+            community: ['마음더하기 광장', '공지사항과 학교 소식을 모아 봅니다.']
+        };
+        function setMetaDesc(text) {
+            const m = document.querySelector('meta[name="description"]');
+            if (m && text) m.setAttribute('content', text);
+        }
+        function applyTabMeta(tabId) {
+            const m = TAB_META[tabId];
+            document.title = m ? `${m[0]} | 마음더하기학교` : BASE_TITLE;
+            setMetaDesc(m ? m[1] : HOME_DESC);
+        }
+        const HOME_DESC = document.querySelector('meta[name="description"]').getAttribute('content');
         function showTab(tabId) {
             if (!tabId) return;
 
@@ -1211,7 +1232,7 @@
             if (window.lucide) {
                 safeIcons();
             }
-            if (tabId !== 'post-view' && typeof BASE_TITLE === 'string') document.title = BASE_TITLE;
+            if (tabId !== 'post-view') applyTabMeta(tabId);
             window.scrollTo({ top: 0, behavior: 'auto' });
             onHeaderScroll();
         }
@@ -1286,17 +1307,23 @@
             if (!hero || hero.dataset.ready) return;
             hero.dataset.ready = '1';
             const copy = hero.querySelector('.copy');
+            // 첫 사진만 바로 받고, 나머지는 필요해지기 직전에 받아 첫 화면 로딩을 가볍게 함
             const slides = HERO_SLIDES.map((s, i) => {
                 const el = document.createElement('div');
                 el.className = 'slide';
-                el.style.backgroundImage = `url("${s.img}")`;
                 hero.insertBefore(el, copy);
-                const probe = new Image();
-                probe.referrerPolicy = 'no-referrer';
-                probe.onload = () => { el.dataset.ok = '1'; };
-                probe.src = s.img;
                 return el;
             });
+            function loadSlide(i) {
+                const el = slides[(i + slides.length) % slides.length], s = HERO_SLIDES[(i + slides.length) % slides.length];
+                if (el.dataset.req) return;
+                el.dataset.req = '1';
+                const probe = new Image();
+                probe.referrerPolicy = 'no-referrer';
+                probe.onload = () => { el.style.backgroundImage = `url("${s.img}")`; el.dataset.ok = '1'; };
+                probe.src = s.img;
+            }
+            loadSlide(0);
             const dotBox = hero.querySelector('.dots'), cap = hero.querySelector('.cap'), num = hero.querySelector('.num b'), pp = hero.querySelector('.pp');
             hero.querySelector('.num em').textContent = String(slides.length).padStart(2, '0');
             const dots = slides.map((_, i) => { const d = document.createElement('i'); d.onclick = () => go(i); dotBox.appendChild(d); return d; });
@@ -1304,6 +1331,7 @@
             let k = 0, timer = null, paused = reduce;
             function go(n) {
                 const want = (n + slides.length) % slides.length;
+                loadSlide(want); loadSlide(want + 1); // 보여줄 사진과 그 다음 사진을 미리 받음
                 if (n !== 0 && !slides[want].dataset.ok) { clearTimeout(timer); timer = setTimeout(() => go(n), 400); return; }
                 slides.forEach(s => s.classList.remove('prev'));
                 if (want !== k) slides[k].classList.add('prev');
@@ -2104,6 +2132,18 @@
         function faqItems() {
             return (getSiteConfig().faq || []).filter(f => f.status === 'confirmed' && f.a && f.a.trim());
         }
+        // 검색 노출용 구조화 데이터: 학교가 확정한 답변만 포함 (확인 대기 항목은 절대 넣지 않음)
+        function injectFaqJsonLd() {
+            const items = faqItems();
+            if (!items.length) return;
+            const el = document.createElement('script');
+            el.type = 'application/ld+json';
+            el.textContent = JSON.stringify({
+                '@context': 'https://schema.org', '@type': 'FAQPage',
+                mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+            });
+            document.head.appendChild(el);
+        }
         function setFaqCat(c) { faqCat = c; renderFaq(); }
         function onFaqSearch(v) { faqQuery = v.trim().toLowerCase(); renderFaq(); }
         function faqGo(tab, anchor) { if (anchor) goSub(tab, anchor); else showTab(tab); }
@@ -2248,6 +2288,7 @@
             renderCommunity();
             renderAdmissionContent();
             renderAdmissionDocs();
+            injectFaqJsonLd();
             openPostFromHash();
             safeIcons();
             loadSchoolPosts();
