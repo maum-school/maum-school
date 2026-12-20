@@ -485,6 +485,37 @@
         #vid-dialog video, #vid-dialog iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
         #vid-dialog .x { position:absolute; right:8px; top:8px; z-index:2; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.9); font-size:20px; color:var(--c-navy); }
 
+        /* 우리 학교의 하루 */
+        .day-tl { list-style:none; margin:0; padding:0; position:relative; }
+        .day-tl:before { content:""; position:absolute; left:11px; top:12px; bottom:12px; width:2px; background:var(--c-soft); }
+        .day-tl > li { position:relative; display:grid; grid-template-columns:120px 1fr; gap:8px 28px; padding:0 0 48px 44px; }
+        .day-tl.notime > li { grid-template-columns:1fr; }
+        .day-tl > li:before { content:""; position:absolute; left:4px; top:8px; width:16px; height:16px; border-radius:50%; background:#fff; border:4px solid var(--c-primary); box-sizing:border-box; }
+        .day-tl .tm { font-size:18px; font-weight:800; color:var(--c-primary); letter-spacing:-.01em; padding-top:2px; }
+        .day-tl h3 { font-size:clamp(20px,2.4vw,26px); font-weight:800; letter-spacing:-.03em; color:var(--c-text); word-break:keep-all; }
+        .day-tl .no { display:block; font-size:13px; font-weight:700; color:var(--c-primary); letter-spacing:.06em; margin-bottom:4px; }
+        .day-tl p { margin-top:8px; font-size:16.5px; line-height:1.8; color:var(--c-text2); max-width:640px; word-break:keep-all; }
+        .day-tl figure { margin-top:16px; max-width:560px; }
+        .day-tl img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px; display:block; background:var(--c-soft); }
+        .day-tl figcaption { margin-top:8px; font-size:14px; color:var(--c-text2); }
+        .day-wk h3 { font-size:22px; font-weight:800; letter-spacing:-.03em; margin:16px 0 20px; color:var(--c-text); }
+        .day-wk table { width:100%; border-collapse:collapse; border-top:2px solid var(--c-navy); font-size:15.5px; }
+        .day-wk th, .day-wk td { padding:14px 12px; border-bottom:1px solid var(--line); text-align:center; vertical-align:middle; color:var(--c-text); word-break:keep-all; }
+        .day-wk th { background:var(--c-warm); font-weight:700; }
+        .day-wk td:first-child, .day-wk th:first-child { text-align:left; white-space:nowrap; }
+        .day-wk small { display:block; color:var(--c-text2); font-size:13px; }
+        .day-cards { display:none; }
+        .day-note { margin-top:24px; font-size:15px; line-height:1.7; color:var(--c-text2); }
+        @media (max-width:640px) {
+            .day-tl > li { grid-template-columns:1fr; padding-left:40px; padding-bottom:36px; }
+            .day-wk table { display:none; }
+            .day-cards { display:grid; gap:16px; }
+            .day-cards section { border:1px solid var(--line); border-radius:14px; padding:20px; background:#fff; }
+            .day-cards h4 { font-size:18px; font-weight:800; color:var(--c-primary); margin-bottom:8px; }
+            .day-cards li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:15.5px; color:var(--c-text); }
+            .day-cards li span:first-child { color:var(--c-text2); flex:none; }
+        }
+
         /* 자주 묻는 질문 */
         .faq-lead { font-size:17px; line-height:1.7; color:var(--c-text2); margin-bottom:28px; word-break:keep-all; }
         .faq-search input { width:100%; min-height:52px; border:1px solid #CBD5E1; border-radius:12px; padding:0 18px; font-size:16px; color:var(--c-text); background:#fff; }
@@ -919,6 +950,14 @@
             <div id="admission-blog-content" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm mb-8"></div>
         </section>
 
+        <!-- ==================== 2-1. 우리 학교의 하루 (설정 dayPage.enabled 가 true 일 때만 메뉴에 나타남) ==================== -->
+        <section id="day" class="tab-content max-w-5xl mx-auto px-4 py-12">
+            <p class="faq-lead" id="day-lead">등교부터 하교까지, 학생들의 하루를 순서대로 소개합니다.</p>
+            <ol class="day-tl" id="day-timeline"></ol>
+            <div id="day-weekly"></div>
+            <p class="day-note" id="day-note"></p>
+        </section>
+
         <!-- ==================== 3-1. 자주 묻는 질문 (설정 파일의 faq 중 status가 'confirmed'인 것만 표시) ==================== -->
         <section id="faq" class="tab-content max-w-5xl mx-auto px-4 py-12">
             <p class="faq-lead">학교에서 공식 안내한 내용만 정리했습니다. 찾으시는 질문이 없으면 전화로 문의해 주세요.</p>
@@ -1128,7 +1167,7 @@
             }
 
             // 상단 메뉴(PC·모바일) 활성 표시
-            const menuTab = tabId === 'post-view' ? previousTab : (tabId === 'faq' ? 'admission' : tabId);
+            const menuTab = tabId === 'post-view' ? previousTab : (tabId === 'faq' ? 'admission' : (tabId === 'day' ? 'about' : tabId));
             document.querySelectorAll('.nav-btn, .mnav button').forEach(btn => {
                 btn.classList.toggle('on', btn.getAttribute('data-tab') === menuTab);
             });
@@ -1151,6 +1190,8 @@
                 renderCommunity();
             } else if (tabId === 'faq') {
                 renderFaq();
+            } else if (tabId === 'day') {
+                renderDay();
             } else if (tabId === 'home') {
                 renderHomeRecent();
                 renderHomeBoard();
@@ -1204,6 +1245,7 @@
         const SUB_PAGES = {
             about: { title: '학교소개', items: [['설립목적', "goSub('about','about-goals')"], ['학교 상징(CI)', "goSub('about','about-ci')"], ['교육과정', "goSub('about','about-curriculum')"], ['오시는 길', "goSub('about','about-map')"]] },
             admission: { title: '위탁안내', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-docs')"], ['자주 묻는 질문', "showTab('faq')"]] },
+            day: { title: '우리 학교의 하루', items: [] },
             faq: { title: '자주 묻는 질문', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-docs')"], ['자주 묻는 질문', "showTab('faq')"]] },
             gallery: { title: '교육활동', items: [['전체', "goGallery('전체')"], ['교과수업', "goGallery('교과수업')"], ['체험활동', "goGallery('체험활동')"], ['교내행사', "goGallery('교내행사')"]] },
             schedule: { title: '학사일정', items: [] },
@@ -1929,6 +1971,47 @@
             return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
+        // ==================== 우리 학교의 하루 (site-config.js 의 dayPage) ====================
+        function dayCfg() { return getSiteConfig().dayPage || {}; }
+        // enabled 가 true 일 때만 메뉴·바로가기를 만든다 (학교가 시간·내용을 확인하기 전에는 공개하지 않음)
+        function enableDayPage() {
+            if (!dayCfg().enabled) return;
+            const L = "showTab('day')", label = '우리 학교의 하루';
+            SUB_PAGES.about.items.unshift([label, L]);
+            SUB_PAGES.day.items = SUB_PAGES.about.items;
+            const mega = document.querySelector('#hd .mega .cols ul');
+            if (mega) mega.insertAdjacentHTML('afterbegin', `<li><button onclick="${L}">${label}</button></li>`);
+            const mob = document.querySelector('#mobile-menu dl dd');
+            if (mob) mob.insertAdjacentHTML('afterbegin', `<button onclick="${L}">${label}</button>`);
+            const stu = document.querySelector('.aud section ul');
+            if (stu) stu.insertAdjacentHTML('afterbegin', `<li><button type="button" onclick="${L}">${label}</button></li>`);
+        }
+        function renderDay() {
+            const d = dayCfg();
+            const steps = (d.steps || []).filter(s => s && s.title);
+            const hasTime = steps.some(s => s.time);
+            const tl = document.getElementById('day-timeline');
+            tl.className = 'day-tl' + (hasTime ? '' : ' notime');
+            tl.innerHTML = steps.map((s, i) => `<li>
+                ${hasTime ? `<div class="tm">${escapeHtml(s.time || '')}</div>` : ''}
+                <div>
+                    <span class="no">${String(i + 1).padStart(2, '0')}</span>
+                    <h3>${escapeHtml(s.title)}</h3>
+                    ${s.desc ? `<p>${escapeHtml(s.desc)}</p>` : ''}
+                    ${s.photo ? `<figure><img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.photoAlt || s.title)}" loading="lazy" referrerpolicy="no-referrer">${s.photoCaption ? `<figcaption>${escapeHtml(s.photoCaption)}</figcaption>` : ''}</figure>` : ''}
+                </div></li>`).join('');
+            const w = d.weekly, wk = document.getElementById('day-weekly');
+            if (w && w.days && w.rows && w.rows.length) {
+                const tbl = `<table><caption class="sr-only">요일별 시간표</caption><thead><tr><th scope="col">교시</th>${w.days.map(x => `<th scope="col">${escapeHtml(x)}</th>`).join('')}</tr></thead><tbody>${
+                    w.rows.map(r => `<tr><th scope="row">${escapeHtml(r.label)}${r.time ? `<small>${escapeHtml(r.time)}</small>` : ''}</th>${w.days.map((_, i) => `<td>${escapeHtml((r.cells || [])[i] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+                const cards = `<div class="day-cards">${w.days.map((x, i) => `<section><h4>${escapeHtml(x)}요일</h4><ul style="list-style:none;padding:0;margin:0">${
+                    w.rows.map(r => `<li><span>${escapeHtml(r.label)}${r.time ? ' · ' + escapeHtml(r.time) : ''}</span><span>${escapeHtml((r.cells || [])[i] || '-')}</span></li>`).join('')}</ul></section>`).join('')}</div>`;
+                wk.innerHTML = `<div class="day-wk"><h3>${escapeHtml(w.title || '요일별 시간표')}</h3>${tbl}${cards}</div>`;
+            } else wk.innerHTML = '';
+            document.getElementById('day-note').textContent = d.note || '';
+            if (d.lead) document.getElementById('day-lead').textContent = d.lead;
+        }
+
         // ==================== 자주 묻는 질문 (confirmed 항목만 공개) ====================
         let faqCat = '전체', faqQuery = '';
         function faqItems() {
@@ -2065,6 +2148,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             applySiteConfig();
+            enableDayPage();
             renderVideoSection();
             initData();
             initHeroSlider();

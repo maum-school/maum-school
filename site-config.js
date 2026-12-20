@@ -154,6 +154,30 @@ const SITE_CONFIG = {
         { status: 'review', cat: '비용 및 행정', q: '신청할 때 준비할 서류는 무엇인가요?', a: '' }
     ],
 
+    /* ---------- 우리 학교의 하루 ----------
+     * 학교가 확인한 시간·내용을 채운 뒤 enabled 를 true 로 바꾸면 메뉴와 학생 바로가기가 나타납니다.
+     * (enabled 가 false 이면 이 페이지는 메뉴 어디에도 나오지 않습니다.)
+     *   steps[].time  : '08:50' 또는 '08:50 ~ 09:10' (비워 두면 시간 열 없이 순서만 표시)
+     *   steps[].desc  : 그 시간에 하는 일 한두 문장
+     *   steps[].photo : (선택) 사진 주소 — 학생 얼굴이 크게 나오지 않고 공개 동의가 확인된 사진만
+     *   weekly        : (선택) 요일별 시간표. rows[].cells 는 days 순서대로 과목명을 적습니다.
+     * ⚠️ 학교가 확인하지 않은 시간·일정은 적지 마세요. */
+    dayPage: {
+        enabled: false,
+        lead: '등교부터 하교까지, 학생들의 하루를 순서대로 소개합니다.',
+        steps: [
+            { title: '등교', time: '', desc: '', photo: '', photoAlt: '' },
+            { title: '아침 활동', time: '', desc: '', photo: '', photoAlt: '' },
+            { title: '오전 교과수업', time: '', desc: '', photo: '', photoAlt: '' },
+            { title: '점심시간', time: '', desc: '', photo: '', photoAlt: '' },
+            { title: '오후 체험수업', time: '', desc: '', photo: '', photoAlt: '' },
+            { title: '상담 및 개별 지원', time: '', desc: '', photo: '', photoAlt: '' },
+            { title: '하교', time: '', desc: '', photo: '', photoAlt: '' }
+        ],
+        weekly: { title: '요일별 시간표', days: ['월', '화', '수', '목', '금'], rows: [] },
+        note: ''
+    },
+
     // 첫 화면 버튼 문구
     heroCta1: '우리 학교 둘러보기',
     heroCta2: '위탁 상담 안내',
