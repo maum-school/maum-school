@@ -506,6 +506,17 @@
         .day-wk td:first-child, .day-wk th:first-child { text-align:left; white-space:nowrap; }
         .day-wk small { display:block; color:var(--c-text2); font-size:13px; }
         .day-cards { display:none; }
+        .info-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+        .info-card { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+        .info-card img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; background:var(--c-soft); }
+        .info-card .in { padding:20px; }
+        .info-card small { display:block; font-size:13px; font-weight:700; color:var(--c-primary); margin-bottom:6px; }
+        .info-card h3 { font-size:18px; font-weight:800; color:var(--c-text); margin:0 0 8px; word-break:keep-all; }
+        .info-card p { font-size:15px; line-height:1.7; color:var(--c-text2); margin:0; word-break:keep-all; }
+        .info-card p.cr { font-size:13px; margin-top:10px; }
+        .info-card a { display:inline-block; margin-top:12px; font-size:15px; font-weight:700; color:var(--c-primary); text-decoration:underline; }
+        @media (max-width:900px) { .info-grid { grid-template-columns:repeat(2,1fr); } }
+        @media (max-width:560px) { .info-grid { grid-template-columns:1fr; } }
         .day-note { margin-top:24px; font-size:15px; line-height:1.7; color:var(--c-text2); }
         @media (max-width:640px) {
             .day-tl > li { grid-template-columns:1fr; padding-left:40px; padding-bottom:36px; }
@@ -551,6 +562,10 @@
         .adm-call .tel { font-size:28px; font-weight:800; letter-spacing:-.02em; margin-right:8px; }
         .adm-call .act button, .adm-docs .btn2 { min-height:44px; padding:0 18px; border-radius:999px; border:1px solid rgba(255,255,255,.55); font-size:15px; font-weight:600; color:#fff; }
         .adm-call .act button:hover { background:rgba(255,255,255,.15); }
+        .map-btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid #94a3b8; background:#fff; color:var(--c-text); font-size:15px; font-weight:600; }
+        .map-btn:hover { border-color:var(--c-primary); color:var(--c-primary); }
+        .map-btn-main { background:var(--c-primary); border-color:var(--c-primary); color:#fff; }
+        .map-btn-main:hover { background:var(--c-navy); color:#fff; }
         .adm-h { font-size:22px; font-weight:800; letter-spacing:-.03em; color:var(--c-text); margin:0 0 20px; }
         .adm-steps { display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--c-navy); margin-bottom:64px; }
         .adm-steps > div { padding:24px 24px 8px 0; }
@@ -883,6 +898,13 @@
             <div id="about-map" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
                 <h3 class="text-xl font-bold text-slate-900 mb-4">오시는 길</h3>
                 <p class="text-slate-600 mb-4 text-sm">📍 <strong>주소:</strong> <span id="about-address-text">인천광역시 부평구 부흥로 329, 로얄프라자 2층 (운영주체: 인천바오로의원)</span></p>
+                <div class="flex flex-wrap gap-2 mb-5" id="about-actions">
+                    <a id="map-naver" class="map-btn" href="#" target="_blank" rel="noopener">네이버지도로 길찾기</a>
+                    <a id="map-kakao" class="map-btn" href="#" target="_blank" rel="noopener">카카오맵으로 길찾기</a>
+                    <button type="button" class="map-btn" onclick="copyText(getSiteConfig().mapQuery || getSiteConfig().address, this)">주소 복사</button>
+                    <a id="map-tel" class="map-btn map-btn-main" href="tel:032-503-7080">전화 문의</a>
+                    <button type="button" class="map-btn" onclick="copyText(getSiteConfig().email, this)">이메일 복사</button>
+                </div>
                 <div class="grid md:grid-cols-2 gap-4 text-sm bg-slate-50 p-5 rounded-xl">
                     <div>
                         <strong class="text-blue-700 block mb-1">🚇 지하철 이용 시</strong>
@@ -901,6 +923,7 @@
                         </div>
                     </div>
                 </div>
+                <p class="text-sm text-slate-600 mt-4">운영 시간과 주차 등 방문 전 궁금한 점은 전화로 문의해 주세요.</p>
             </div>
         </section>
 
@@ -1193,7 +1216,7 @@
             }
 
             // 상단 메뉴(PC·모바일) 활성 표시
-            const menuTab = tabId === 'post-view' ? previousTab : (tabId === 'faq' ? 'admission' : (tabId === 'day' ? 'about' : tabId));
+            const menuTab = tabId === 'post-view' ? previousTab : (tabId === 'faq' ? 'admission' : (tabId === 'day' ? 'about' : (INFO_PAGES[tabId] ? INFO_PAGES[tabId].menu : tabId)));
             document.querySelectorAll('.nav-btn, .mnav button').forEach(btn => {
                 btn.classList.toggle('on', btn.getAttribute('data-tab') === menuTab);
             });
@@ -1466,6 +1489,13 @@
             if (document.getElementById('about-special-text')) document.getElementById('about-special-text').textContent = c.aboutSpecial;
 
             if (document.getElementById('about-address-text')) document.getElementById('about-address-text').textContent = c.address;
+            { // 길찾기: 주소 검색 링크만 사용 (지도에서 학교 위치를 확인할 수 있게 함)
+                const q = encodeURIComponent(c.mapQuery || c.address);
+                const nv = document.getElementById('map-naver'), kk = document.getElementById('map-kakao'), mt = document.getElementById('map-tel');
+                if (nv) nv.href = 'https://map.naver.com/p/search/' + q;
+                if (kk) kk.href = 'https://map.kakao.com/?q=' + q;
+                if (mt) mt.href = 'tel:' + c.phone;
+            }
             if (document.getElementById('about-subway-text')) document.getElementById('about-subway-text').innerHTML = escapeHtml(c.subway).replace(/\n/g, '<br>');
             if (document.getElementById('about-bus-text')) document.getElementById('about-bus-text').innerHTML = escapeHtml(c.bus).replace(/\n/g, '<br>');
 
@@ -2127,6 +2157,44 @@
             if (d.lead) document.getElementById('day-lead').textContent = d.lead;
         }
 
+        // ==================== 학교 공간·교직원·학생 작품 (site-config.js 의 infoPages) ====================
+        // enabled 가 true 이고 approved:true 인 항목이 하나 이상 있을 때만 메뉴·화면이 생긴다.
+        // approved 는 "학교가 공개를 확인한 항목"이라는 표시이며, 이름·사진·작품은 확인 전에는 공개하지 않는다.
+        const INFO_PAGES = { spaces: { menu: 'about', col: 0 }, staff: { menu: 'about', col: 0 }, works: { menu: 'gallery', col: 2 } };
+        function infoItems(key) {
+            const c = (getSiteConfig().infoPages || {})[key];
+            return c && c.enabled ? (c.items || []).filter(i => i && i.approved === true && (i.title || i.name)) : [];
+        }
+        function enableInfoPages() {
+            const main = document.querySelector('main'), anchor = document.getElementById('post-view');
+            Object.keys(INFO_PAGES).forEach(key => {
+                const items = infoItems(key);
+                if (!items.length) return;
+                const c = getSiteConfig().infoPages[key], meta = INFO_PAGES[key], L = `showTab('${key}')`, label = c.title;
+                const sec = document.createElement('section');
+                sec.id = key; sec.className = 'tab-content max-w-5xl mx-auto px-4 py-12';
+                sec.innerHTML = `${c.lead ? `<p class="faq-lead">${escapeHtml(c.lead)}</p>` : ''}
+                    <ul class="info-grid">${items.map(i => `<li class="info-card">
+                        ${i.photo ? `<img src="${escapeHtml(i.photo)}" alt="${escapeHtml(i.photoAlt || i.title || i.name)}" loading="lazy" referrerpolicy="no-referrer">` : ''}
+                        <div class="in">
+                            ${i.role ? `<small>${escapeHtml(i.role)}</small>` : ''}
+                            <h3>${escapeHtml(i.title || i.name)}</h3>
+                            ${i.desc ? `<p>${escapeHtml(i.desc)}</p>` : ''}
+                            ${i.credit ? `<p class="cr">${escapeHtml(i.credit)}</p>` : ''}
+                            ${i.link ? `<a href="${escapeHtml(i.link)}" target="_blank" rel="noopener">자세히 보기</a>` : ''}
+                        </div></li>`).join('')}</ul>
+                    ${c.note ? `<p class="day-note">${escapeHtml(c.note)}</p>` : ''}`;
+                main.insertBefore(sec, anchor);
+                SUB_PAGES[key] = { title: label, items: [] };
+                TAB_META[key] = [label, c.metaDesc || `${label} 안내입니다.`];
+                SUB_PAGES[meta.menu].items.push([label, L]);
+                const ul = document.querySelectorAll('#hd .mega .cols ul')[meta.col];
+                if (ul) ul.insertAdjacentHTML('beforeend', `<li><button onclick="${L}">${escapeHtml(label)}</button></li>`);
+                const dl = [...document.querySelectorAll('#mobile-menu dl')].find(d => d.querySelector('dt').textContent.trim() === (meta.menu === 'about' ? '학교소개' : '교육활동'));
+                if (dl) dl.querySelector('dd').insertAdjacentHTML('beforeend', `<button onclick="${L}">${escapeHtml(label)}</button>`);
+            });
+        }
+
         // ==================== 자주 묻는 질문 (confirmed 항목만 공개) ====================
         let faqCat = '전체', faqQuery = '';
         function faqItems() {
@@ -2277,6 +2345,7 @@
             applySiteConfig();
             BASE_TITLE = document.title;
             enableDayPage();
+            enableInfoPages();
             renderVideoSection();
             initData();
             initHeroSlider();

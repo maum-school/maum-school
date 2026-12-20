@@ -36,7 +36,8 @@ const SITE_CONFIG = {
         aboutCiHeart: '사랑과 존중으로 학생들을 따뜻하게 보듬는 마음',
         aboutSpecial: '사제동행 음원 제작 프로젝트 (Vol.3 앨범 \'별의 꿈\', \'학교 가는 길\' 등 발매)',
         address: '인천광역시 부평구 부흥로 329, 로얄프라자 2층 (운영주체: 인천바오로의원)',
-        subway: '• 인천 1호선 부평시장역 1번 출구 (도보 10분)\n• 서울 7호선 굴포천역 3번 출구 (도보 15분)\n• 1호선/인천1호선 부평역 21번 출구 (도보 15분)',
+        mapQuery: '인천광역시 부평구 부흥로 329',   // 지도 앱 검색·주소 복사에 쓰는 주소(건물명·괄호 제외)
+        subway:'• 인천 1호선 부평시장역 1번 출구 (도보 10분)\n• 서울 7호선 굴포천역 3번 출구 (도보 15분)\n• 1호선/인천1호선 부평역 21번 출구 (도보 15분)',
         bus: '• 부흥오거리(소망병원): 간선 10, 23, 24-1, 35, 45 / 지선 552, 555\n• 부평성당: 지선 555, 565\n• 나누리병원: 간선 10, 24-1, 35, 45 / 급행 905',
 
         // 4. 위탁절차 탭
@@ -190,7 +191,7 @@ const SITE_CONFIG = {
      *   '글번호': ''          → 사진 없이 기본 표지 사용
      * 학생 얼굴이 크게 나온 사진은 피해 주세요.                                  */
     thumbOverrides: {
-        // 2026 공주, 군산 역사문학기행 (첫 사진이 간식 사진이라 풍경 사진으로 교체)
+        // 2026 공주, 군산 역사문학기행 (첫 사진이 간식 사진이라 단체 사진으로 교체, 사진 공개 범위는 학교 확인 필요)
         '224456548510': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTkx/MDAxNzkzMTU5MjgzMDc5.AtNjG2OqIHAL-OIq1cUniPigO2BoojoYFGNs9LC9TWUg.r1c25_CwPovL21G3eCFPWOQ72BtTd5aYguzb2FCrFAIg.JPEG/SE-a25a012e-941b-423c-8071-e238498906e8.jpg?type=w800'
     },
 
@@ -207,5 +208,20 @@ const SITE_CONFIG = {
         poster: '',
         captions: '',
         title: '우리의 하루는 이렇게 달라집니다.'
+    },
+
+    /* ---------- 학교 공간 / 교직원 / 학생 작품 (공개 확인된 것만) ----------
+     * 세 화면 모두 enabled 가 true 이고, approved: true 인 항목이 하나 이상 있을 때만 메뉴에 나타납니다.
+     * approved: true 는 "학교(필요하면 학생·보호자 동의 포함)가 공개를 확인했다"는 표시입니다. 확인 전에는 쓰지 마세요.
+     *   spaces : 학교 공간 둘러보기  → 학교소개 메뉴  (항목: title 공간 이름, desc 설명, photo 사진 주소, photoAlt 사진 설명)
+     *   staff  : 교직원 소개         → 학교소개 메뉴  (항목: name 이름, role 담당, desc 소개, photo 사진 주소) ※ 공개 동의된 분만
+     *   works  : 우리가 만든 이야기  → 교육활동 메뉴  (항목: title 작품명, desc 설명, photo 작품 사진, credit '2026 ○○ 동아리' 식 표기,
+     *            link 원본 글·영상 주소)               ※ 학생 이름·얼굴은 동의 범위 안에서만
+     * 사진은 학교가 권리를 가진 파일이거나 블로그 사진만 쓰세요. 예시:
+     *   items: [{ approved: true, title: '도서실', desc: '…', photo: 'https://…jpg', photoAlt: '창가 책상이 놓인 도서실' }]   */
+    infoPages: {
+        spaces: { enabled: false, title: '학교 공간 둘러보기', lead: '학교에 오면 만나게 될 공간입니다.', note: '', items: [] },
+        staff:  { enabled: false, title: '교직원 소개', lead: '', note: '', items: [] },
+        works:  { enabled: false, title: '우리가 만든 이야기', lead: '학생들이 직접 만든 작품과 활동 기록입니다.', note: '', items: [] }
     }
 };
