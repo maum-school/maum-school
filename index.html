@@ -1256,6 +1256,7 @@
                 safeIcons();
             }
             if (tabId !== 'post-view') applyTabMeta(tabId);
+            syncUrl(tabId);
             window.scrollTo({ top: 0, behavior: 'auto' });
             onHeaderScroll();
         }
@@ -1313,18 +1314,9 @@
         }
 
         // ==================== 홈: 사진 슬라이드 ====================
-        // 학생 얼굴이 드러나지 않는 활동 사진만 씁니다 (학교 네이버 블로그 사진)
-        const PH = 'https://mblogthumb-phinf.pstatic.net/';
-        const HERO_SLIDES = [
-            { cap: '공주, 군산 역사문학기행', img: PH + 'MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w966' },
-            { cap: '제주도 수학여행', img: PH + 'MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w966' },
-            { cap: '동행더하기 · 흑백요리사', img: PH + 'MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w966' },
-            { cap: '동아리활동 · 바리스타부', img: PH + 'MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w966' },
-            { cap: '경주 수학여행', img: PH + 'MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w966' },
-            { cap: '생태환경교육 · 감자 심기', img: PH + 'MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w966' },
-            { cap: '동물친구교실', img: PH + 'MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w966' },
-            { cap: '진로체험활동 · 케이크 만들기', img: PH + 'MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w966' }
-        ];
+        // 홈 사진(히어로 슬라이드·포토갤러리)은 site-config.js 의 heroSlides / homeGallery 에서 바꿉니다
+        // 학생 얼굴이 드러나지 않는 활동 사진만 쓰세요 (학교 네이버 블로그 사진)
+        const HERO_SLIDES = getSiteConfig().heroSlides || [];
         function initHeroSlider() {
             const hero = document.getElementById('hero');
             if (!hero || hero.dataset.ready) return;
@@ -1418,13 +1410,7 @@
         }
 
         // ==================== 홈: 포토갤러리 ====================
-        const HOME_GALLERY = [
-            { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: PH + 'MjAyNjEwMDZfMjg4/MDAxNzkxMjQ2NjQ2NjA2.nfsfwiQy6FJyGcI844ZjaTPl1YwAUDx9ELH91bkHba8g.qZADlWobwIQQrhLfsPDVWGqHtMdNOYoKwnuPQUayOL8g.JPEG/SE-e22e12a2-c02c-4488-873a-39313464b6f4.jpg?type=w800' },
-            { id: '224432719104', cap: '바리스타부', img: PH + 'MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w800' },
-            { id: '224432660939', cap: '피아노부', img: PH + 'MjAyNjEwMDZfMjA4/MDAxNzkxMjQ4MjI4MDA2.TGJmzvRPUbbfFMwNOym3v2_6IwCb_FpXQTToYy7QEUYg.P5SX8IAZBEyGLtXx1NSH0Oq0MKV0N4_kvS3FEMp0C_Eg.JPEG/SE-e3e418e9-268d-4a0e-b9f5-de5fb203ec10.jpg?type=w800' },
-            { id: '224305523313', cap: '제주도 수학여행', img: PH + 'MjAyNjA2MDRfMjgw/MDAxNzgwNTM2NzczMTEx.VT0uiazdsHHXgg3ICwX9MMAck3EK_iilRgxqePKrdbgg.rhUasDzghYErCDsIsG5BW5HrPrOnJDgtfdSCc_qGu00g.JPEG/KakaoTalk_20260520_113038359_13.jpg?type=w800' },
-            { id: '224508293548', cap: '학교 음원 발매', img: PH + 'MjAyNjEyMDhfNjMg/MDAxNzk2Njk1Mzc2MDEz.Nfh8LZ52XY01orxgWSwp1eiGMoVfQcfkeaQGzD7kHlUg.X8lYOZ5ErWLI4rSaE_HruWsZS_VA_055lQ2nYzxwCEog.PNG/%EC%9D%8C%EC%9B%90_%ED%91%9C%EC%A7%80(%EC%8B%A0%EC%86%8C%EC%97%B0).png?type=w800' }
-        ];
+        const HOME_GALLERY = getSiteConfig().homeGallery || [];
         function renderHomeGallery() {
             const el = document.getElementById('home-gallery');
             if (!el) return;
@@ -1443,7 +1429,7 @@
         const DEFAULT_SITE_CONFIG = (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG : {};
 
         function getSiteConfig() {
-            return DEFAULT_SITE_CONFIG;
+            return (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG : {};
         }
 
         function applySiteConfig() {
@@ -1660,10 +1646,34 @@
             const id = decodeURIComponent(m[1]);
             if (allPosts.some(p => String(p.id) === id)) viewPost(id, true);
         }
+        // 화면(탭) 주소: #/about, #/admission, #/faq … (홈은 주소 뒤에 아무것도 없음). 공유·새로고침·뒤로가기가 됨
+        let routing = false;
+        function tabFromHash() {
+            const m = location.hash.match(/^#\/([A-Za-z0-9_-]+)$/);
+            return m && m[1] !== 'post-view' && document.getElementById(m[1]) ? m[1] : null;
+        }
+        function syncUrl(tabId) {
+            if (routing || tabId === 'post-view') return;
+            const want = tabId === 'home' ? '' : '#/' + tabId;
+            const cur = /^#\//.test(location.hash) ? location.hash : '';
+            if (cur === want) return;
+            if (!cur && !want) return;
+            history.pushState({ tab: tabId }, '', location.pathname + location.search + want);
+        }
+        function openTabFromHash() {
+            const t = tabFromHash();
+            if (!t || currentTab === t) return;
+            routing = true;
+            try { showTab(t); } finally { routing = false; }
+        }
         window.addEventListener('popstate', () => {
             const m = location.hash.match(/^#p\/(.+)$/);
-            if (m) viewPost(decodeURIComponent(m[1]), true);
-            else if (currentTab === 'post-view') restoreList();
+            routing = true;
+            try {
+                if (m) viewPost(decodeURIComponent(m[1]), true);
+                else if (currentTab === 'post-view') restoreList();
+                else showTab(tabFromHash() || 'home');
+            } finally { routing = false; }
         });
 
         function renderPostBlocks(blocks) {
@@ -2260,7 +2270,9 @@
             const listEl = document.getElementById('faq-list');
             if (!listEl) return;
             const c = getSiteConfig(), all = faqItems();
-            const cats = ['전체', ...(c.faqCategories || [])];
+            // 공개할 답변이 하나도 없는 분류는 선택 버튼에서 숨김 (확정 답변이 생기면 자동으로 나타남)
+            const cats = ['전체', ...(c.faqCategories || []).filter(k => all.some(f => f.cat === k))];
+            if (!cats.includes(faqCat)) faqCat = '전체';
             const catsEl = document.getElementById('faq-cats');
             catsEl.innerHTML = cats.map(k => {
                 const n = k === '전체' ? all.length : all.filter(f => f.cat === k).length;
@@ -2399,6 +2411,7 @@
             renderAdmissionContent();
             renderAdmissionDocs();
             injectFaqJsonLd();
+            openTabFromHash();
             openPostFromHash();
             safeIcons();
             loadSchoolPosts();

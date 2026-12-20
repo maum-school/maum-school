@@ -183,6 +183,28 @@ const SITE_CONFIG = {
     heroCta1: '우리 학교 둘러보기',
     heroCta2: '위탁 상담 안내',
 
+    /* ---------- 홈 사진 ----------
+     * heroSlides : 홈 맨 위 큰 사진 슬라이드 (cap 설명, img 사진 주소). 첫 장이 가장 먼저 보입니다.
+     * homeGallery: 홈 "포토갤러리" (id 연결할 블로그 글 번호, cap 설명, img 사진 주소)
+     * 학생 얼굴이 크게 나오지 않는 활동 사진만 쓰세요. 학교 블로그 사진이거나 학교가 권리를 가진 사진만 가능합니다. */
+    heroSlides: [
+        { cap: '공주, 군산 역사문학기행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w966' },
+        { cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w966' },
+        { cap: '동행더하기 · 흑백요리사', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w966' },
+        { cap: '동아리활동 · 바리스타부', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w966' },
+        { cap: '경주 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w966' },
+        { cap: '생태환경교육 · 감자 심기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w966' },
+        { cap: '동물친구교실', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w966' },
+        { cap: '진로체험활동 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w966' }
+    ],
+    homeGallery: [
+        { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjg4/MDAxNzkxMjQ2NjQ2NjA2.nfsfwiQy6FJyGcI844ZjaTPl1YwAUDx9ELH91bkHba8g.qZADlWobwIQQrhLfsPDVWGqHtMdNOYoKwnuPQUayOL8g.JPEG/SE-e22e12a2-c02c-4488-873a-39313464b6f4.jpg?type=w800' },
+        { id: '224432719104', cap: '바리스타부', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfOTgg/MDAxNzkxMjUxMTIzNDU1.KjE3ExOimvOS038_o9lDKVk5sgryMT3Y3ST0GWWXM_0g.Ouyo3QNkEK1uydPkVrbzPe5RYa8rUFRgOM8-KvmLOPAg.JPEG/SE-19a06048-3392-42fb-b7a9-a4946cc8bb62.jpg?type=w800' },
+        { id: '224432660939', cap: '피아노부', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjA4/MDAxNzkxMjQ4MjI4MDA2.TGJmzvRPUbbfFMwNOym3v2_6IwCb_FpXQTToYy7QEUYg.P5SX8IAZBEyGLtXx1NSH0Oq0MKV0N4_kvS3FEMp0C_Eg.JPEG/SE-e3e418e9-268d-4a0e-b9f5-de5fb203ec10.jpg?type=w800' },
+        { id: '224305523313', cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMjgw/MDAxNzgwNTM2NzczMTEx.VT0uiazdsHHXgg3ICwX9MMAck3EK_iilRgxqePKrdbgg.rhUasDzghYErCDsIsG5BW5HrPrOnJDgtfdSCc_qGu00g.JPEG/KakaoTalk_20260520_113038359_13.jpg?type=w800' },
+        { id: '224508293548', cap: '학교 음원 발매', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDhfNjMg/MDAxNzk2Njk1Mzc2MDEz.Nfh8LZ52XY01orxgWSwp1eiGMoVfQcfkeaQGzD7kHlUg.X8lYOZ5ErWLI4rSaE_HruWsZS_VA_055lQ2nYzxwCEog.PNG/%EC%9D%8C%EC%9B%90_%ED%91%9C%EC%A7%80(%EC%8B%A0%EC%86%8C%EC%97%B0).png?type=w800' }
+    ],
+
     /* ---------- 대표 이미지 직접 지정 ----------
      * 블로그 글의 대표 이미지는 기본적으로 "본문의 첫 번째 사진"입니다.
      * 다른 사진을 쓰고 싶으면 글 번호(블로그 주소 맨 끝 숫자)를 키로 적으세요.

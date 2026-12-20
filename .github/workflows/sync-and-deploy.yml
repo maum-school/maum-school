@@ -30,6 +30,8 @@ jobs:
           node-version: '24'
       - name: 공개 블로그 글 동기화
         if: github.event_name != 'push'
+        # 네이버 쪽 오류로 수집이 실패해도 마지막 정상 blog-data.js 로 배포를 계속함 (sync-blog.js 는 실패 시 기존 파일을 덮어쓰지 않음)
+        continue-on-error: true
         run: node tools/sync-blog.js
       - name: 변경된 블로그 데이터 저장
         if: github.event_name != 'push'
