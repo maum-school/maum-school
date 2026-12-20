@@ -485,6 +485,59 @@
         #vid-dialog video, #vid-dialog iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
         #vid-dialog .x { position:absolute; right:8px; top:8px; z-index:2; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.9); font-size:20px; color:var(--c-navy); }
 
+        /* 위탁안내 */
+        #admission { max-width:1000px; }
+        .adm-call { display:flex; flex-wrap:wrap; gap:24px 40px; align-items:center; justify-content:space-between; background:var(--c-navy); color:#fff; border-radius:16px; padding:32px 36px; margin-bottom:56px; }
+        .adm-call small { font-size:13px; font-weight:700; letter-spacing:.06em; opacity:.75; }
+        .adm-call h3 { font-size:clamp(22px,2.6vw,28px); font-weight:800; letter-spacing:-.03em; margin:8px 0 8px; word-break:keep-all; }
+        .adm-call p { font-size:16px; line-height:1.7; opacity:.9; max-width:520px; word-break:keep-all; }
+        .adm-call .act { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+        .adm-call .tel { font-size:28px; font-weight:800; letter-spacing:-.02em; margin-right:8px; }
+        .adm-call .act button, .adm-docs .btn2 { min-height:44px; padding:0 18px; border-radius:999px; border:1px solid rgba(255,255,255,.55); font-size:15px; font-weight:600; color:#fff; }
+        .adm-call .act button:hover { background:rgba(255,255,255,.15); }
+        .adm-h { font-size:22px; font-weight:800; letter-spacing:-.03em; color:var(--c-text); margin:0 0 20px; }
+        .adm-steps { display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--c-navy); margin-bottom:64px; }
+        .adm-steps > div { padding:24px 24px 8px 0; }
+        .adm-steps > div + div { padding-left:24px; border-left:1px solid var(--line); }
+        .adm-steps b { display:block; font-size:14px; font-weight:700; color:var(--c-primary); letter-spacing:.06em; }
+        .adm-steps h4 { font-size:19px; font-weight:800; letter-spacing:-.02em; margin:8px 0; color:var(--c-text); }
+        .adm-steps p { font-size:15px; line-height:1.7; color:var(--c-text2); word-break:keep-all; }
+        .adm-docs { margin-bottom:56px; }
+        .adm-docs .yr { display:inline-block; font-size:13px; font-weight:700; color:var(--c-primary); background:var(--c-soft); border-radius:999px; padding:4px 12px; margin-bottom:12px; }
+        .adm-files { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:24px 0 40px; }
+        .adm-file { border:1px solid var(--line); border-radius:16px; padding:28px; background:#fff; display:flex; flex-direction:column; }
+        .adm-file small { font-size:13px; font-weight:700; color:var(--c-primary); }
+        .adm-file h4 { font-size:18px; font-weight:800; margin:6px 0 4px; color:var(--c-text); word-break:break-all; letter-spacing:-.02em; }
+        .adm-file .meta { font-size:14px; color:var(--c-text2); }
+        .adm-file p { font-size:15px; line-height:1.65; color:var(--c-text2); margin:12px 0 20px; flex:1; word-break:keep-all; }
+        .adm-file a { display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:10px; background:var(--c-primary); color:#fff; font-size:16px; font-weight:700; }
+        .adm-file a:hover { background:var(--brand-d); }
+        .adm-2col { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+        .adm-2col h4 { font-size:18px; font-weight:800; margin-bottom:12px; color:var(--c-text); }
+        .adm-2col ol { padding-left:20px; list-style:decimal; }
+        .adm-2col li { font-size:15.5px; line-height:1.7; color:var(--c-text); margin-bottom:8px; word-break:keep-all; }
+        .adm-chk { margin-top:40px; background:var(--c-soft); border-radius:16px; padding:28px; }
+        .adm-chk label { display:flex; gap:12px; align-items:flex-start; min-height:44px; padding:8px 0; font-size:15.5px; line-height:1.6; cursor:pointer; color:var(--c-text); word-break:keep-all; }
+        .adm-chk input { width:22px; height:22px; flex:none; margin-top:2px; accent-color:var(--c-primary); }
+        .adm-chk .cnt { font-size:14px; color:var(--c-text2); margin-top:8px; }
+        .adm-contact { margin-top:24px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:15px; color:var(--c-text2); }
+        .adm-contact a.tel, .adm-contact button { min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--c-primary); color:var(--c-primary); font-weight:600; display:inline-flex; align-items:center; }
+        .copy-toast { position:fixed; left:50%; bottom:88px; transform:translateX(-50%); background:var(--c-navy); color:#fff; padding:12px 20px; border-radius:999px; font-size:15px; z-index:90; }
+        @media (max-width:900px) {
+            .adm-steps { grid-template-columns:1fr 1fr; }
+            .adm-steps > div, .adm-steps > div + div { padding:20px 16px 8px 0; border-left:0; }
+            .adm-steps > div:nth-child(even) { padding-left:16px; border-left:1px solid var(--line); }
+            .adm-steps > div:nth-child(n+3) { border-top:1px solid var(--line); }
+            .adm-files, .adm-2col { grid-template-columns:1fr; }
+        }
+        @media (max-width:520px) {
+            .adm-call { padding:24px 20px; }
+            .adm-steps { grid-template-columns:1fr; }
+            .adm-steps > div, .adm-steps > div:nth-child(even) { padding:20px 0 8px 0; border-left:0; }
+            .adm-steps > div + div { border-top:1px solid var(--line); }
+            .adm-file { padding:22px; }
+        }
+
         /* 대표 이미지가 없을 때의 기본 표지 */
         .noimg { width:100%; height:100%; min-height:100%; background:var(--c-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232058A8' fill-opacity='.35'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/56px no-repeat; }
         .nc .noimg { min-height:120px; }
@@ -564,7 +617,7 @@
             <div class="sp"><b>마음더하기학교</b>인천광역시교육청 지정<br>치유형 대안교육 위탁교육기관</div>
             <div class="cols">
                 <ul><li><button onclick="goSub('about','about-goals')">설립목적</button></li><li><button onclick="goSub('about','about-ci')">학교 상징(CI)</button></li><li><button onclick="goSub('about','about-curriculum')">교육과정</button></li><li><button onclick="goSub('about','about-map')">오시는 길</button></li></ul>
-                <ul><li><button onclick="goSub('admission','admission-steps')">위탁 절차</button></li><li><button onclick="goSub('admission','admission-blog-content')">입학조사서</button></li></ul>
+                <ul><li><button onclick="goSub('admission','admission-steps')">위탁 절차</button></li><li><button onclick="goSub('admission','admission-docs')">입학조사서</button></li></ul>
                 <ul><li><button onclick="goGallery('교과수업')">교과수업</button></li><li><button onclick="goGallery('체험활동')">체험활동</button></li><li><button onclick="goGallery('교내행사')">교내행사</button></li></ul>
                 <ul><li><button onclick="showTab('schedule')">월간 학사일정</button></li></ul>
                 <ul><li><button onclick="goBoard('학부모게시판')">학부모게시판</button></li><li><button onclick="goBoard('학생게시판')">학생게시판</button></li><li><button onclick="goBoard('교사게시판')">교사게시판</button></li></ul>
@@ -575,7 +628,7 @@
         <!-- 전체 메뉴 (모바일) -->
         <div id="mobile-menu" class="hidden">
             <dl><dt>학교소개</dt><dd><button onclick="goSub('about','about-goals')">설립목적</button><button onclick="goSub('about','about-ci')">학교 상징</button><button onclick="goSub('about','about-curriculum')">교육과정</button><button onclick="goSub('about','about-map')">오시는 길</button></dd></dl>
-            <dl><dt>위탁안내</dt><dd><button onclick="goSub('admission','admission-steps')">위탁 절차</button><button onclick="goSub('admission','admission-blog-content')">입학조사서</button></dd></dl>
+            <dl><dt>위탁안내</dt><dd><button onclick="goSub('admission','admission-steps')">위탁 절차</button><button onclick="goSub('admission','admission-docs')">입학조사서</button></dd></dl>
             <dl><dt>교육활동</dt><dd><button onclick="goGallery('교과수업')">교과수업</button><button onclick="goGallery('체험활동')">체험활동</button><button onclick="goGallery('교내행사')">교내행사</button></dd></dl>
             <dl><dt>학사일정</dt><dd><button onclick="showTab('schedule')">월간 학사일정</button></dd></dl>
             <dl><dt>광장</dt><dd><button onclick="goBoard('학부모게시판')">학부모게시판</button><button onclick="goBoard('학생게시판')">학생게시판</button><button onclick="goBoard('교사게시판')">교사게시판</button></dd></dl>
@@ -621,7 +674,7 @@
                     <section aria-labelledby="aud-t"><h3 id="aud-t">원적교 선생님</h3><p>위탁을 안내하려면 무엇이 필요할까요?</p>
                         <ul>
                             <li><button type="button" onclick="goSub('admission','admission-steps')">위탁 절차</button></li>
-                            <li><button type="button" onclick="goSub('admission','admission-blog-content')">입학조사서 내려받기</button></li>
+                            <li><button type="button" onclick="goSub('admission','admission-docs')">입학조사서 내려받기</button></li>
                             <li><a href="tel:032-503-7080" data-cfg="tel-label">담당자에게 전화하기</a></li>
                             <li><button type="button" onclick="goSub('about','about-map')">오시는 길</button></li>
                         </ul></section>
@@ -654,7 +707,7 @@
                     <h3>마음더하기학교 위탁,<br>전화 상담으로 시작합니다</h3>
                     <p>원적교 담임교사 협의 후 사전 상담을 예약해 주세요.<br>학생·학부모가 함께 방문해 상담합니다.</p>
                     <a class="tel" href="tel:032-503-7080">032-503-7080</a>
-                    <div class="bt"><button onclick="goSub('admission','admission-steps')">위탁 절차 보기 →</button><button onclick="goSub('admission','admission-blog-content')">입학조사서 내려받기</button></div>
+                    <div class="bt"><button onclick="goSub('admission','admission-steps')">위탁 절차 보기 →</button><button onclick="goSub('admission','admission-docs')">입학조사서 내려받기</button></div>
                 </div>
             </div>
 
@@ -689,7 +742,7 @@
                     <button onclick="showTab('about')"><svg viewBox="0 0 40 40"><path d="M6 34V16l14-9 14 9v18H6z"/><path d="M16 34V24h8v10"/></svg>학교소개</button>
                     <button onclick="goSub('about','about-curriculum')"><svg viewBox="0 0 40 40"><path d="M6 10c5-2 10-2 14 1 4-3 9-3 14-1v22c-5-2-10-2-14 1-4-3-9-3-14-1V10z"/><path d="M20 11v22"/></svg>교육과정</button>
                     <button onclick="goSub('admission','admission-steps')"><svg viewBox="0 0 40 40"><rect x="9" y="6" width="22" height="28" rx="2"/><path d="M14 14h12M14 20h12M14 26h7"/></svg>위탁절차</button>
-                    <button onclick="goSub('admission','admission-blog-content')"><svg viewBox="0 0 40 40"><path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7M20 18v10M15 23l5 5 5-5"/></svg>입학조사서</button>
+                    <button onclick="goSub('admission','admission-docs')"><svg viewBox="0 0 40 40"><path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7M20 18v10M15 23l5 5 5-5"/></svg>입학조사서</button>
                     <button onclick="showTab('schedule')"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="2"/><path d="M6 16h28M13 5v7M27 5v7"/></svg>학사일정</button>
                     <button onclick="showTab('community')"><svg viewBox="0 0 40 40"><path d="M6 9h28v18H18l-7 6v-6H6z"/></svg>광장 게시판</button>
                     <a href="https://blog.naver.com/mdlove503" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6"/><path d="M14 27V13l12 14V13"/></svg>네이버 블로그</a>
@@ -797,28 +850,46 @@
         <!-- ==================== 3. 위탁절차 ==================== -->
         <section id="admission" class="tab-content max-w-5xl mx-auto px-4 py-12">
             <div><h2 id="admission-main-title" class="text-3xl font-extrabold text-slate-900">위탁절차 및 서류 안내</h2><p id="admission-main-desc" class="text-slate-600 text-sm mt-1 mb-8 pb-4 border-b">원적교 담임교사 협의 후 사전 상담 예약부터 적응교육 및 정식 위탁까지의 절차 안내</p></div>
-            <div id="admission-steps" class="grid md:grid-cols-4 gap-4 mb-10">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
-                    <span class="inline-block w-8 h-8 rounded-full bg-blue-600 text-white font-bold leading-8 mb-3">1</span>
-                    <h4 id="step1-title" class="font-bold mb-2">사전 상담 예약</h4>
-                    <p id="step1-desc" class="text-xs text-slate-600">전화(032-503-7080) 후 학생·학부모 본교 방문 상담</p>
+            <!-- 처음 문의는 전화로: 전화·이메일 바로 연결/복사 -->
+            <div class="adm-call">
+                <div>
+                    <small>상담 문의</small>
+                    <h3>위탁 상담은 전화로 시작합니다</h3>
+                    <p>원적교 담임교사 협의 후 사전 상담을 예약해 주세요. 학생·학부모가 함께 방문해 상담합니다.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
-                    <span class="inline-block w-8 h-8 rounded-full bg-blue-600 text-white font-bold leading-8 mb-3">2</span>
-                    <h4 id="step2-title" class="font-bold mb-2">신청서류 접수</h4>
-                    <p id="step2-desc" class="text-xs text-slate-600">원적교 담임교사 협의 후 공문 및 위탁신청 서류 발송</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
-                    <span class="inline-block w-8 h-8 rounded-full bg-blue-600 text-white font-bold leading-8 mb-3">3</span>
-                    <h4 id="step3-title" class="font-bold mb-2">적응교육 및 심의</h4>
-                    <p id="step3-desc" class="text-xs text-slate-600">징검다리교실(적응기간) 이수 및 위원회 수탁 심의</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
-                    <span class="inline-block w-8 h-8 rounded-full bg-blue-600 text-white font-bold leading-8 mb-3">4</span>
-                    <h4 id="step4-title" class="font-bold mb-2">위탁 승인 및 등교</h4>
-                    <p id="step4-desc" class="text-xs text-slate-600">원적교 결과 통보 후 마음더하기학교 정식 등교</p>
+                <div class="act">
+                    <a class="tel" id="adm-tel" href="tel:032-503-7080">032-503-7080</a>
+                    <button type="button" onclick="copyText(getSiteConfig().phone, this)">전화번호 복사</button>
+                    <button type="button" onclick="copyText(getSiteConfig().email, this)">이메일 복사</button>
                 </div>
             </div>
+
+            <h3 class="adm-h">위탁 진행 순서</h3>
+            <div id="admission-steps" class="adm-steps">
+                <div>
+                    <b>01</b>
+                    <h4 id="step1-title">사전 상담 예약</h4>
+                    <p id="step1-desc">전화(032-503-7080) 후 학생·학부모 본교 방문 상담</p>
+                </div>
+                <div>
+                    <b>02</b>
+                    <h4 id="step2-title">신청서류 접수</h4>
+                    <p id="step2-desc">원적교 담임교사 협의 후 공문 및 위탁신청 서류 발송</p>
+                </div>
+                <div>
+                    <b>03</b>
+                    <h4 id="step3-title">적응교육 및 심의</h4>
+                    <p id="step3-desc">징검다리교실(적응기간) 이수 및 위원회 수탁 심의</p>
+                </div>
+                <div>
+                    <b>04</b>
+                    <h4 id="step4-title">위탁 승인 및 등교</h4>
+                    <p id="step4-desc">원적교 결과 통보 후 마음더하기학교 정식 등교</p>
+                </div>
+            </div>
+
+            <!-- 입학조사서 내려받기·작성·제출 (renderAdmissionDocs 가 설정값으로 채움) -->
+            <div id="admission-docs"></div>
 
             <div id="admission-blog-content" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm mb-8"></div>
         </section>
@@ -1087,7 +1158,7 @@
 
         const SUB_PAGES = {
             about: { title: '학교소개', items: [['설립목적', "goSub('about','about-goals')"], ['학교 상징(CI)', "goSub('about','about-ci')"], ['교육과정', "goSub('about','about-curriculum')"], ['오시는 길', "goSub('about','about-map')"]] },
-            admission: { title: '위탁안내', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-blog-content')"]] },
+            admission: { title: '위탁안내', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-docs')"]] },
             gallery: { title: '교육활동', items: [['전체', "goGallery('전체')"], ['교과수업', "goGallery('교과수업')"], ['체험활동', "goGallery('체험활동')"], ['교내행사', "goGallery('교내행사')"]] },
             schedule: { title: '학사일정', items: [] },
             community: { title: '마음더하기 광장', items: [['학부모게시판', "goBoard('학부모게시판')"], ['학생게시판', "goBoard('학생게시판')"], ['교사게시판', "goBoard('교사게시판')"]] },
@@ -1761,47 +1832,7 @@
                         const boxHtml = `
 <div class="font-extrabold text-base sm:text-lg text-slate-900 mb-3 flex items-center gap-2">${noticeTitleHtml}</div>
 <p class="text-slate-700 text-sm sm:text-base mb-2">${item1Html}</p>
-<div class="my-6 p-5 sm:p-6 bg-gradient-to-br from-blue-50/80 to-indigo-50/50 rounded-2xl border border-blue-200 shadow-xs">
-    <div class="flex items-center gap-2 mb-3">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">
-            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-            <span>${yearBadge}</span>
-        </span>
-        <span class="font-extrabold text-slate-900 text-sm sm:text-base">${boxTitle}</span>
-    </div>
-    <div class="grid sm:grid-cols-2 gap-3.5">
-        <!-- 학부모용 -->
-        <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div class="mb-3">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">학부모 작성용</span>
-                    <span class="text-[11px] text-slate-400 font-medium">${parentSize}</span>
-                </div>
-                <h4 class="font-bold text-slate-900 text-sm truncate" title="${parentName}">${parentName}</h4>
-                <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${parentDesc}</p>
-            </div>
-            <a href="${parentUrl}" download="${parentName}" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>학부모용 조사서 다운로드</span>
-            </a>
-        </div>
-        <!-- 학생용 -->
-        <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div class="mb-3">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">학생 작성용</span>
-                    <span class="text-[11px] text-slate-400 font-medium">${studentSize}</span>
-                </div>
-                <h4 class="font-bold text-slate-900 text-sm truncate" title="${studentName}">${studentName}</h4>
-                <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${studentDesc}</p>
-            </div>
-            <a href="${studentUrl}" download="${studentName}" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>학생용 조사서 다운로드</span>
-            </a>
-        </div>
-    </div>
-</div>`;
+`; // 서류 다운로드 카드는 아래 renderAdmissionDocs()가 별도 영역에 그립니다
 
                         processedBlocks.push({ t: 'custom_html', v: boxHtml });
 
@@ -1852,6 +1883,71 @@
             return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
+        // ==================== 위탁안내: 서류 내려받기·작성·제출 ====================
+        function copyText(text, btn) {
+            const done = () => {
+                const t = document.createElement('div');
+                t.className = 'copy-toast'; t.setAttribute('role', 'status'); t.textContent = `복사했습니다: ${text}`;
+                document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+            } else fallbackCopy(text, done);
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta);
+            ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* 복사 실패 시 사용자가 직접 선택 */ }
+            ta.remove();
+        }
+        function updateChecklist() {
+            const boxes = document.querySelectorAll('#adm-checklist input'), n = [...boxes].filter(b => b.checked).length;
+            const c = document.getElementById('adm-chk-count');
+            if (c) c.textContent = `${n} / ${boxes.length} 확인` + (n === boxes.length && boxes.length ? ' — 제출 준비가 되었습니다.' : '');
+        }
+        function renderAdmissionDocs() {
+            const el = document.getElementById('admission-docs');
+            if (!el) return;
+            const c = getSiteConfig();
+            const ext = n => ((String(n).split('.').pop()) || '').toUpperCase();
+            const files = [
+                { who: '학부모 작성용', url: c.admissionParentFileUrl, name: c.admissionParentFileName, size: c.admissionParentFileSize, desc: c.admissionParentFileDesc },
+                { who: '학생 작성용', url: c.admissionStudentFileUrl, name: c.admissionStudentFileName, size: c.admissionStudentFileSize, desc: c.admissionStudentFileDesc }
+            ].filter(f => f.url);
+            const list = a => (a || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+            el.innerHTML = `<div class="adm-docs">
+                <h3 class="adm-h">입학(위탁)조사서 내려받기</h3>
+                <span class="yr">${escapeHtml(c.admissionYearBadge || '')}</span>
+                <p style="font-size:16px;line-height:1.7;color:var(--c-text2)">${escapeHtml(c.admissionBoxTitle || '')} · 학부모용과 학생용은 각각 따로 작성합니다.</p>
+                <div class="adm-files">${files.map(f => `
+                    <div class="adm-file">
+                        <small>${escapeHtml(f.who)}</small>
+                        <h4>${escapeHtml(f.name || '')}</h4>
+                        <div class="meta">${escapeHtml(ext(f.name))} 파일 · ${escapeHtml(((f.size || '').match(/\(([^)]+)\)/) || [])[1] || f.size || '')}</div>
+                        <p>${escapeHtml(f.desc || '')}</p>
+                        <a href="${escapeHtml(f.url)}" download="${escapeHtml(f.name || '')}">${escapeHtml(f.who.replace(' 작성용', '용'))} 조사서 내려받기</a>
+                    </div>`).join('')}
+                </div>
+                <div class="adm-2col">
+                    <div><h4>작성 방법</h4><ol>${list(c.admissionHowToWrite)}</ol></div>
+                    <div><h4>제출 방법</h4><ol>${list(c.admissionHowToSubmit)}</ol></div>
+                </div>
+                <div class="adm-chk" id="adm-checklist">
+                    <h4 style="font-size:18px;font-weight:800;margin-bottom:8px">제출 전 확인</h4>
+                    ${(c.admissionChecklist || []).map((t, i) => `<label><input type="checkbox" onchange="updateChecklist()"><span>${escapeHtml(t)}</span></label>`).join('')}
+                    <div class="cnt" id="adm-chk-count" aria-live="polite"></div>
+                </div>
+                <div class="adm-contact">
+                    <span>제출 이메일 ${escapeHtml(c.email)}</span>
+                    <button type="button" onclick="copyText(getSiteConfig().email, this)">이메일 복사</button>
+                    <a class="tel" href="tel:${escapeHtml(c.phone)}">확인 전화 ${escapeHtml(c.phone)}</a>
+                </div>
+            </div>`;
+            const tel = document.getElementById('adm-tel');
+            if (tel) { tel.href = 'tel:' + c.phone; tel.textContent = c.phone; }
+            updateChecklist();
+        }
+
         // ==================== 홈: 학교 홍보영상 (site-config.js 의 video 설정) ====================
         function renderVideoSection() {
             const sec = document.getElementById('video-sec');
@@ -1898,6 +1994,7 @@
             renderSchedule();
             renderCommunity();
             renderAdmissionContent();
+            renderAdmissionDocs();
             safeIcons();
             loadSchoolPosts();
         });
