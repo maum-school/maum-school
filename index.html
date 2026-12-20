@@ -1584,7 +1584,17 @@
                 naverLink.classList.add('hidden');
             }
 
-            document.getElementById('pv-body').innerHTML = renderPostBlocks(post.blocks || []);
+            // 본문: 배포본은 목록 파일에 본문이 없어서 글을 열 때 받아 옴 (개발용 전체 파일이면 바로 그림)
+            const bodyEl = document.getElementById('pv-body');
+            if (post.blocks) bodyEl.innerHTML = renderPostBlocks(post.blocks);
+            else {
+                bodyEl.innerHTML = '<p class="text-slate-500 text-center py-16" role="status">본문을 불러오는 중입니다…</p>';
+                ensureBody(post).then(() => {
+                    if (document.getElementById('pv-title').textContent === post.title && currentTab === 'post-view') bodyEl.innerHTML = renderPostBlocks(post.blocks || []);
+                }).catch(() => {
+                    bodyEl.innerHTML = `<p class="text-slate-600 text-center py-16">본문을 불러오지 못했습니다. 잠시 뒤 다시 시도하거나 <a class="underline text-blue-700" href="https://blog.naver.com/mdlove503/${escapeHtml(String(post.id))}" target="_blank" rel="noopener">블로그 원문</a>에서 확인해 주세요.</p>`;
+                });
+            }
 
             const sameCatPosts = allPosts.filter(p => p.cat === post.cat);
             const idx = sameCatPosts.findIndex(p => String(p.id) === String(post.id));
@@ -1778,6 +1788,33 @@
             });
             return out;
         }
+        // 글 본문 받기: 이미 있으면 그대로, 없으면 blog-bodies/글번호.json (동기화 시각을 붙여 오래된 캐시를 피함)
+        const bodyLoads = {};
+        function ensureBody(p) {
+            if (p.blocks) return Promise.resolve(p);
+            const id = String(p.id);
+            if (!bodyLoads[id]) {
+                const v = (typeof BLOG_DATA !== 'undefined' && BLOG_DATA.syncedAt) ? '?v=' + encodeURIComponent(BLOG_DATA.syncedAt) : '';
+                bodyLoads[id] = fetch(`blog-bodies/${encodeURIComponent(id)}.json${v}`)
+                    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+                    .then(j => { p.blocks = j.blocks || []; return p; })
+                    .catch(e => { delete bodyLoads[id]; throw e; });
+            }
+            return bodyLoads[id];
+        }
+        // 사진 순번으로 대표 이미지를 지정한 글(thumbOverrides 의 숫자)은 본문이 필요하므로 받은 뒤 대표 이미지를 바꿈
+        function resolveNumericThumbs() {
+            const o = getSiteConfig().thumbOverrides || {};
+            Object.keys(o).filter(k => typeof o[k] === 'number').forEach(id => {
+                const p = allPosts.find(x => String(x.id) === id);
+                if (!p || p.blocks) return;
+                ensureBody(p).then(() => {
+                    p.thumb = resolveThumb(p);
+                    if (document.getElementById('gallery-list')) renderGallery();
+                    renderHomeRecent();
+                }).catch(() => {});
+            });
+        }
         function resolveThumb(p) {
             const o = (getSiteConfig().thumbOverrides || {})[String(p.id)];
             if (typeof o === 'string') return o;
@@ -1827,6 +1864,7 @@
             // 대표 이미지: site-config.js 의 thumbOverrides 가 있으면 우선, 없으면 수집된 첫 사진
             allPosts.forEach(p => { p.thumb = resolveThumb(p); });
             allPosts.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
+            setTimeout(resolveNumericThumbs, 0);
         }
 
         function renderHomeRecent() {
@@ -1861,6 +1899,9 @@
         }
         // 제목·요약·본문 글자를 합친 검색용 글 (처음 한 번만 만들어 둠)
         function postSearchText(p) {
+            if (p._q === undefined && typeof p.q === 'string') {
+                p._q = `${p.title || ''} ${p.summary || ''} ${p.q}`.toLowerCase(); // 배포본: 본문 글자는 목록 파일에 q 로 들어 있음
+            }
             if (p._q === undefined) {
                 const body = (p.blocks || []).map(b => b.t === 'paragraphs' ? (b.paras || []).map(x => x.text || '').join(' ') : (b.v && typeof b.v === 'string' && b.t === 'text' ? b.v : '')).join(' ');
                 p._q = `${p.title || ''} ${p.summary || ''} ${body}`.toLowerCase();
