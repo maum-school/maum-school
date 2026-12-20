@@ -190,7 +190,6 @@ const SITE_CONFIG = {
     heroSlides: [
         { cap: '공주, 군산 역사문학기행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w966' },
         { cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w966' },
-        { cap: '동행더하기 · 흑백요리사', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w966' },
         { cap: '경주 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w966' },
         { cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMjgw/MDAxNzgwNTM2NzczMTEx.VT0uiazdsHHXgg3ICwX9MMAck3EK_iilRgxqePKrdbgg.rhUasDzghYErCDsIsG5BW5HrPrOnJDgtfdSCc_qGu00g.JPEG/KakaoTalk_20260520_113038359_13.jpg?type=w966' },
         { cap: '공주, 군산 역사문학기행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTc0/MDAxNzkzMTU1OTM2MDI4.jvzR4QrNzajUY4rkmjK92Mhi0eJdVJ0-VP-hzc-3n4Eg.3nHYgZsmSKx6s8KiL62vB5EIkhMy2Txt9fTxc57HA-gg.JPEG/KakaoTalk_20261027_111616526_21.jpg?type=w966' },
@@ -199,8 +198,8 @@ const SITE_CONFIG = {
     homeGallery: [
         { id: '224508293548', cap: '학교 음원 발매', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDhfNjMg/MDAxNzk2Njk1Mzc2MDEz.Nfh8LZ52XY01orxgWSwp1eiGMoVfQcfkeaQGzD7kHlUg.X8lYOZ5ErWLI4rSaE_HruWsZS_VA_055lQ2nYzxwCEog.PNG/%EC%9D%8C%EC%9B%90_%ED%91%9C%EC%A7%80(%EC%8B%A0%EC%86%8C%EC%97%B0).png?type=w800' },
         { id: '224456548510', cap: '공주, 군산 역사문학기행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTc0/MDAxNzkzMTU1OTM2MDI4.jvzR4QrNzajUY4rkmjK92Mhi0eJdVJ0-VP-hzc-3n4Eg.3nHYgZsmSKx6s8KiL62vB5EIkhMy2Txt9fTxc57HA-gg.JPEG/KakaoTalk_20261027_111616526_21.jpg?type=w800' },
-        { id: '224222250318', cap: '동행더하기 · 흑백요리사', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfMjY2/MDAxNzczODk5MjA5MzY0.s7ABvUJvla_JEw2Yq1b2bJclLIASSbg8aAvTshvic6og.RGoe1VQUsWatEwy50SDO_s3a5HPSjFhs-u6zvKofOuEg.JPEG/KakaoTalk_20260319_135805168_28.jpg?type=w800' },
-        { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w800' },
+        { id: '223871752745', cap: '경주 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w800' },
+        { id: '224456548510', cap: '공주, 군산 역사문학기행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfNTIg/MDAxNzkzMTU0ODAzNTM5.py2mkhdIHPkeYfjYRPiN541EH-R41gtEsHRFkEiHI8Yg.JDDywhpLRO38lPVbfKaUdJk-lwkfnVp_13DVGYgZ-I0g.JPEG/KakaoTalk_20261027_111401054_13.jpg?type=w800' },
         { id: '224305523313', cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w800' }
     ],
     /* ---------- 홈 "학교 이야기" (홈 아래쪽 최근 소식 4칸) ----------
@@ -211,7 +210,7 @@ const SITE_CONFIG = {
         { id: '224508293548' },   // 2026 학교 음원 <나의 엔딩> 발매 (일러스트)
         { id: '224456548510', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfNTIg/MDAxNzkzMTU0ODAzNTM5.py2mkhdIHPkeYfjYRPiN541EH-R41gtEsHRFkEiHI8Yg.JDDywhpLRO38lPVbfKaUdJk-lwkfnVp_13DVGYgZ-I0g.JPEG/KakaoTalk_20261027_111401054_13.jpg?type=w800' },   // 2026 공주, 군산 역사문학기행
         { id: '224305523313', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMjUx/MDAxNzgwNTM2ODkzOTY3.0nmKEeMrwNXwMTkfsYNwVacvAIntKZoKOW8bZBu__RQg.A_y5cAtJIu0tx7UFAkNFdsxGovJIFHjjkb4Jw2unZJ8g.JPEG/KakaoTalk_20260520_114300480_11.jpg?type=w800' },   // 2026 제주도 수학여행
-        { id: '224222250318', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfMjY2/MDAxNzczODk5MjA5MzY0.s7ABvUJvla_JEw2Yq1b2bJclLIASSbg8aAvTshvic6og.RGoe1VQUsWatEwy50SDO_s3a5HPSjFhs-u6zvKofOuEg.JPEG/KakaoTalk_20260319_135805168_28.jpg?type=w800' }   // 2026 동행더하기_흑백요리사
+        { id: '223871752745', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w800' }   // 2025 경주 수학여행
     ],
 
     /* ---------- 목록·글 대표 이미지 ----------
