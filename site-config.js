@@ -203,13 +203,12 @@ const SITE_CONFIG = {
         { id: '224432636502', cap: '진로체험 · 케이크 만들기', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w800' },
         { id: '224305523313', cap: '제주도 수학여행', img: 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w800' }
     ],
-    /* ---------- 학생 사진 보호 (목록·홈 대표 이미지) ----------
-     * 치료를 받는 학생들이 다니는 학교이므로, 목록·홈의 대표 이미지는 기본으로 사진을 보여 주지 않고 표지로 대신합니다.
-     * 사진이 나오는 글은 아래 둘 중 하나에 들어 있는 글뿐입니다. 학생이 알아볼 수 있게 나온 사진은 넣지 마세요.
-     *   safeThumbs     : 블로그의 대표 사진이 그림·음식·풍경·포스터라서 그대로 써도 되는 글 번호
-     *   thumbOverrides : (아래) 다른 사진으로 직접 지정한 글
-     * thumbPolicy 를 'all' 로 바꾸면 예전처럼 모든 글에 첫 사진을 보여 줍니다(권장하지 않음). */
-    thumbPolicy: 'safeOnly',
+    /* ---------- 목록·글 대표 이미지 ----------
+     * 교육활동 목록과 홈 "학교 이야기"의 글 대표 이미지는 블로그 글의 본문 첫 사진을 그대로 씁니다(글 내용은 건드리지 않습니다).
+     * 홈 맨 위 사진 슬라이드(heroSlides)와 홈 포토갤러리(homeGallery)는 학생이 나오지 않는 사진만 쓰도록 위에서 따로 관리합니다.
+     * thumbPolicy 를 'safeOnly' 로 바꾸면, 아래 safeThumbs 에 적은 글과 thumbOverrides 로 지정한 글만 사진을 보이고
+     * 나머지 글은 사진 없이 표지로 대신합니다(학생 사진을 목록에서도 가리고 싶을 때). */
+    thumbPolicy: 'all',
     safeThumbs: ['224508293548', '224103353495', '223642702286', '223627115599', '223570457530', '223453384483', '223474358496'],
 
     /* ---------- 대표 이미지 직접 지정 ----------
@@ -217,18 +216,12 @@ const SITE_CONFIG = {
      * 다른 사진을 쓰고 싶으면 글 번호(블로그 주소 맨 끝 숫자)를 키로 적으세요.
      *   '글번호': 2           → 본문의 2번째 사진 사용 (스티커 제외, 1부터 셉니다)
      *   '글번호': 'https://…' → 이 주소의 사진 사용
-     *   '글번호': ''          → 사진 없이 기본 표지 사용
-     * 학생 얼굴이 크게 나온 사진은 피해 주세요.                                  */
+     *   '글번호': ''          → 사진 없이 기본 표지 사용 */
     thumbOverrides: {
-        // 학생이 나오지 않는 사진으로 지정한 글 (제목 옆은 글 설명)
-        '224456548510': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w800',   // 2026 공주, 군산 역사문학기행
-        '224305523313': 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MDRfMTc4/MDAxNzgwNTM3MTM3MTY4.traYiDMlS4pQbvpU3YRNyJJTj590NzH9hCV2LdJEZlgg.17_4Lz7OFyC3lUE4XxHoSRdQGy1_EQW9z5jF5ujR7jsg.JPEG/KakaoTalk_20260520_115526176_15.jpg?type=w800',   // 2026 제주도 수학여행
-        '224222250318': 'https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTlfNSAg/MDAxNzczODk5MjEzNjM3.enKsWgo4yYEAWq5iUTHQ6GQZDsXEioyqDyMkc48gWUog.clW2PtdSSxWDeJLVktcbIeWkbnLjcQeNJ6jp_O6Kar4g.JPEG/KakaoTalk_20260319_135805168_29.jpg?type=w800',   // 2026 동행더하기_흑백요리사
-        '223871752745': 'https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjBfMjI4/MDAxNzQ3NzIwMTY0NTc2.5aYXMKaPql_6d3w4849w9I9myubJPcHAVSggRbLu7Ikg.hQGi6MDVySnORcd5sGNL8SDf8ZQ15zIGOQrvvjfNzFMg.JPEG/KakaoTalk_20250520_132205911_23.jpg?type=w800',   // 2025 경주 수학여행
-        '224237897982': 'https://mblogthumb-phinf.pstatic.net/MjAyNjA0MDJfMTI1/MDAxNzc1MDg3MjAwODcw.YipVP2B1Up4bYscALOKnW3nxEYJC7AsV4ylMxiYYwkkg.NJLUHZTg26axkb3pgfnwrvG_Bf2xgUTROMX7jaJDkbog.JPEG/KakaoTalk_20260401_150935372_24.jpg?type=w800',   // 2026 생태환경교육_감자 심기
-        '224432736072': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMjMz/MDAxNzkxMjUxOTYzMDQz.3Ze15gQjN0O31f_WZPFWOFrsF20oPtiHwoU6e3WY6Ekg.VWkd_7APxdCu6u3iosmumudQe-n4dExqnbBrF0Gh3JQg.JPEG/KakaoTalk_20260904_104807569_09.jpg?type=w800',   // 2026 동물친구교실
-        '224432636502': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDZfMTcz/MDAxNzkxMjQ2NTAwMDQx.S0EWANyb7rlndQUK6onnjr5tt48F4BRN3WBOlqJWzD4g.rpEc2YGWbX_ojdpAKkLS6gLzQpOPe8osru5_MqAxABcg.JPEG/KakaoTalk_20260916_153228942_09.jpg?type=w800'    // 2026 진로체험활동_케이크 만들기
+        // 2026 공주, 군산 역사문학기행: 첫 사진이 간식 사진이라 같은 글의 풍경 사진으로 교체
+        '224456548510': 'https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjhfMTE1/MDAxNzkzMTU0NzA4NjU2.3mrf30rRwSnne-u--SScGEVPp3nVjbHGG-qOqZBnCk8g.p-xBWczqYaS1EBdsKfQM93GPKh7CgsqL94Jd2vjKMk0g.JPEG/KakaoTalk_20261026_111859310_07.jpg?type=w800'
     },
+
     /* ---------- 학교 홍보영상 (30~60초) ----------
      * enabled 를 true 로 바꾸고 아래를 채우면 홈 화면에 영상 구역이 나타납니다.
      * enabled 가 false 이거나 src 가 비어 있으면 구역 자체가 보이지 않습니다.
