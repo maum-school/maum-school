@@ -485,6 +485,30 @@
         #vid-dialog video, #vid-dialog iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
         #vid-dialog .x { position:absolute; right:8px; top:8px; z-index:2; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.9); font-size:20px; color:var(--c-navy); }
 
+        /* 자주 묻는 질문 */
+        .faq-lead { font-size:17px; line-height:1.7; color:var(--c-text2); margin-bottom:28px; word-break:keep-all; }
+        .faq-search input { width:100%; min-height:52px; border:1px solid #CBD5E1; border-radius:12px; padding:0 18px; font-size:16px; color:var(--c-text); background:#fff; }
+        .faq-search input:focus { outline:3px solid #9CC4FF; border-color:var(--c-primary); }
+        .faq-cats { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+        .faq-cats button { min-height:44px; padding:0 18px; border-radius:999px; border:1px solid #CBD5E1; background:#fff; font-size:15px; font-weight:600; color:var(--c-text); }
+        .faq-cats button[aria-pressed="true"] { background:var(--c-primary); border-color:var(--c-primary); color:#fff; }
+        .faq-cats button:focus-visible, #faq summary:focus-visible, .faq-link:focus-visible { outline:3px solid #9CC4FF; outline-offset:2px; }
+        .faq-count { margin:24px 0 8px; font-size:14px; color:var(--c-text2); }
+        #faq-list { border-top:2px solid var(--c-navy); }
+        #faq details { border-bottom:1px solid var(--line); }
+        #faq summary { list-style:none; cursor:pointer; display:flex; gap:12px; align-items:flex-start; justify-content:space-between; min-height:64px; padding:20px 4px; font-size:18px; font-weight:700; letter-spacing:-.02em; line-height:1.5; color:var(--c-text); word-break:keep-all; }
+        #faq summary::-webkit-details-marker { display:none; }
+        #faq summary small { display:block; font-size:13px; font-weight:600; color:var(--c-primary); margin-bottom:4px; letter-spacing:0; }
+        #faq summary:after { content:"+"; flex:none; font-size:26px; line-height:1; color:var(--c-primary); }
+        #faq details[open] summary:after { content:"−"; }
+        #faq .ans { padding:0 4px 24px; font-size:16.5px; line-height:1.8; color:var(--c-text); max-width:760px; word-break:keep-all; white-space:pre-line; }
+        .faq-link { display:inline-flex; align-items:center; min-height:44px; margin-top:12px; padding:0 18px; border-radius:999px; border:1px solid var(--c-primary); color:var(--c-primary); font-weight:600; font-size:15px; }
+        .faq-empty { padding:40px 4px; color:var(--c-text2); font-size:16px; line-height:1.7; }
+        .faq-help { margin-top:48px; padding:28px; background:var(--c-soft); border-radius:16px; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; font-size:16px; line-height:1.6; color:var(--c-text); }
+        .faq-help b { flex-basis:100%; font-size:18px; }
+        .faq-help span { flex:1 1 320px; color:var(--c-text2); }
+        .faq-help .tel { min-height:48px; padding:0 22px; border-radius:999px; background:var(--c-primary); color:#fff; font-weight:700; display:inline-flex; align-items:center; }
+
         /* 위탁안내 */
         #admission { max-width:1000px; }
         .adm-call { display:flex; flex-wrap:wrap; gap:24px 40px; align-items:center; justify-content:space-between; background:var(--c-navy); color:#fff; border-radius:16px; padding:32px 36px; margin-bottom:56px; }
@@ -617,7 +641,7 @@
             <div class="sp"><b>마음더하기학교</b>인천광역시교육청 지정<br>치유형 대안교육 위탁교육기관</div>
             <div class="cols">
                 <ul><li><button onclick="goSub('about','about-goals')">설립목적</button></li><li><button onclick="goSub('about','about-ci')">학교 상징(CI)</button></li><li><button onclick="goSub('about','about-curriculum')">교육과정</button></li><li><button onclick="goSub('about','about-map')">오시는 길</button></li></ul>
-                <ul><li><button onclick="goSub('admission','admission-steps')">위탁 절차</button></li><li><button onclick="goSub('admission','admission-docs')">입학조사서</button></li></ul>
+                <ul><li><button onclick="goSub('admission','admission-steps')">위탁 절차</button></li><li><button onclick="goSub('admission','admission-docs')">입학조사서</button></li><li><button onclick="showTab('faq')">자주 묻는 질문</button></li></ul>
                 <ul><li><button onclick="goGallery('교과수업')">교과수업</button></li><li><button onclick="goGallery('체험활동')">체험활동</button></li><li><button onclick="goGallery('교내행사')">교내행사</button></li></ul>
                 <ul><li><button onclick="showTab('schedule')">월간 학사일정</button></li></ul>
                 <ul><li><button onclick="goBoard('학부모게시판')">학부모게시판</button></li><li><button onclick="goBoard('학생게시판')">학생게시판</button></li><li><button onclick="goBoard('교사게시판')">교사게시판</button></li></ul>
@@ -628,7 +652,7 @@
         <!-- 전체 메뉴 (모바일) -->
         <div id="mobile-menu" class="hidden">
             <dl><dt>학교소개</dt><dd><button onclick="goSub('about','about-goals')">설립목적</button><button onclick="goSub('about','about-ci')">학교 상징</button><button onclick="goSub('about','about-curriculum')">교육과정</button><button onclick="goSub('about','about-map')">오시는 길</button></dd></dl>
-            <dl><dt>위탁안내</dt><dd><button onclick="goSub('admission','admission-steps')">위탁 절차</button><button onclick="goSub('admission','admission-docs')">입학조사서</button></dd></dl>
+            <dl><dt>위탁안내</dt><dd><button onclick="goSub('admission','admission-steps')">위탁 절차</button><button onclick="goSub('admission','admission-docs')">입학조사서</button><button onclick="showTab('faq')">자주 묻는 질문</button></dd></dl>
             <dl><dt>교육활동</dt><dd><button onclick="goGallery('교과수업')">교과수업</button><button onclick="goGallery('체험활동')">체험활동</button><button onclick="goGallery('교내행사')">교내행사</button></dd></dl>
             <dl><dt>학사일정</dt><dd><button onclick="showTab('schedule')">월간 학사일정</button></dd></dl>
             <dl><dt>광장</dt><dd><button onclick="goBoard('학부모게시판')">학부모게시판</button><button onclick="goBoard('학생게시판')">학생게시판</button><button onclick="goBoard('교사게시판')">교사게시판</button></dd></dl>
@@ -669,6 +693,7 @@
                             <li><button type="button" onclick="showTab('about')">학교 소개</button></li>
                             <li><button type="button" onclick="goSub('about','about-curriculum')">교육과정</button></li>
                             <li><button type="button" onclick="goSub('admission','admission-steps')">위탁 절차</button></li>
+                            <li><button type="button" onclick="showTab('faq')">자주 묻는 질문</button></li>
                             <li><a href="tel:032-503-7080" data-cfg="tel-label">전화로 상담하기</a></li>
                         </ul></section>
                     <section aria-labelledby="aud-t"><h3 id="aud-t">원적교 선생님</h3><p>위탁을 안내하려면 무엇이 필요할까요?</p>
@@ -894,6 +919,24 @@
             <div id="admission-blog-content" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm mb-8"></div>
         </section>
 
+        <!-- ==================== 3-1. 자주 묻는 질문 (설정 파일의 faq 중 status가 'confirmed'인 것만 표시) ==================== -->
+        <section id="faq" class="tab-content max-w-5xl mx-auto px-4 py-12">
+            <p class="faq-lead">학교에서 공식 안내한 내용만 정리했습니다. 찾으시는 질문이 없으면 전화로 문의해 주세요.</p>
+            <div class="faq-tools">
+                <label class="faq-search"><span class="sr-only">질문 검색</span>
+                    <input type="search" id="faq-q" placeholder="궁금한 내용을 검색해 보세요 (예: 입학조사서)" autocomplete="off" oninput="onFaqSearch(this.value)">
+                </label>
+                <div class="faq-cats" id="faq-cats" role="group" aria-label="질문 분류"></div>
+            </div>
+            <div class="faq-count" id="faq-count" aria-live="polite"></div>
+            <div id="faq-list"></div>
+            <div class="faq-help">
+                <b>원하는 답을 찾지 못하셨나요?</b>
+                <span>위탁·학교생활 문의는 전화로 안내해 드립니다. 학생의 건강 정보나 상담 내용은 전화로 말씀해 주세요.</span>
+                <a class="tel" id="faq-tel" href="tel:032-503-7080">전화 문의 032-503-7080</a>
+            </div>
+        </section>
+
         <!-- ==================== 4. 수업·행사활동 ==================== -->
         <section id="gallery" class="tab-content max-w-6xl mx-auto px-4 py-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b">
@@ -1085,7 +1128,7 @@
             }
 
             // 상단 메뉴(PC·모바일) 활성 표시
-            const menuTab = tabId === 'post-view' ? previousTab : tabId;
+            const menuTab = tabId === 'post-view' ? previousTab : (tabId === 'faq' ? 'admission' : tabId);
             document.querySelectorAll('.nav-btn, .mnav button').forEach(btn => {
                 btn.classList.toggle('on', btn.getAttribute('data-tab') === menuTab);
             });
@@ -1106,6 +1149,8 @@
                 renderGallery();
             } else if (tabId === 'community') {
                 renderCommunity();
+            } else if (tabId === 'faq') {
+                renderFaq();
             } else if (tabId === 'home') {
                 renderHomeRecent();
                 renderHomeBoard();
@@ -1158,7 +1203,8 @@
 
         const SUB_PAGES = {
             about: { title: '학교소개', items: [['설립목적', "goSub('about','about-goals')"], ['학교 상징(CI)', "goSub('about','about-ci')"], ['교육과정', "goSub('about','about-curriculum')"], ['오시는 길', "goSub('about','about-map')"]] },
-            admission: { title: '위탁안내', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-docs')"]] },
+            admission: { title: '위탁안내', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-docs')"], ['자주 묻는 질문', "showTab('faq')"]] },
+            faq: { title: '자주 묻는 질문', items: [['위탁 절차', "goSub('admission','admission-steps')"], ['입학조사서', "goSub('admission','admission-docs')"], ['자주 묻는 질문', "showTab('faq')"]] },
             gallery: { title: '교육활동', items: [['전체', "goGallery('전체')"], ['교과수업', "goGallery('교과수업')"], ['체험활동', "goGallery('체험활동')"], ['교내행사', "goGallery('교내행사')"]] },
             schedule: { title: '학사일정', items: [] },
             community: { title: '마음더하기 광장', items: [['학부모게시판', "goBoard('학부모게시판')"], ['학생게시판', "goBoard('학생게시판')"], ['교사게시판', "goBoard('교사게시판')"]] },
@@ -1881,6 +1927,41 @@
 
         function escapeHtml(str) {
             return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ==================== 자주 묻는 질문 (confirmed 항목만 공개) ====================
+        let faqCat = '전체', faqQuery = '';
+        function faqItems() {
+            return (getSiteConfig().faq || []).filter(f => f.status === 'confirmed' && f.a && f.a.trim());
+        }
+        function setFaqCat(c) { faqCat = c; renderFaq(); }
+        function onFaqSearch(v) { faqQuery = v.trim().toLowerCase(); renderFaq(); }
+        function faqGo(tab, anchor) { if (anchor) goSub(tab, anchor); else showTab(tab); }
+        function renderFaq() {
+            const listEl = document.getElementById('faq-list');
+            if (!listEl) return;
+            const c = getSiteConfig(), all = faqItems();
+            const cats = ['전체', ...(c.faqCategories || [])];
+            const catsEl = document.getElementById('faq-cats');
+            catsEl.innerHTML = cats.map(k => {
+                const n = k === '전체' ? all.length : all.filter(f => f.cat === k).length;
+                return `<button type="button" aria-pressed="${k === faqCat}" onclick="setFaqCat('${escapeHtml(k)}')">${escapeHtml(k)} ${n}</button>`;
+            }).join('');
+            const shown = all.filter(f => (faqCat === '전체' || f.cat === faqCat)
+                && (!faqQuery || (f.q + ' ' + f.a).toLowerCase().includes(faqQuery)));
+            document.getElementById('faq-count').textContent = faqQuery ? `검색 결과 ${shown.length}개` : `질문 ${shown.length}개`;
+            const tel = c.phone;
+            if (!shown.length) {
+                const reason = faqQuery ? '검색어와 맞는 질문이 없습니다.' : '이 분류의 안내는 준비 중입니다.';
+                listEl.innerHTML = `<p class="faq-empty">${reason}<br>궁금한 점은 <a href="tel:${escapeHtml(tel)}" style="color:var(--c-primary);font-weight:700">${escapeHtml(tel)}</a> 로 전화해 주세요.</p>`;
+            } else {
+                listEl.innerHTML = shown.map(f => `<details>
+                    <summary><span><small>${escapeHtml(f.cat)}</small>${escapeHtml(f.q)}</span></summary>
+                    <div class="ans">${escapeHtml(f.a)}${f.link ? `<br><button type="button" class="faq-link" onclick="faqGo('${escapeHtml(f.link.tab)}'${f.link.anchor ? `,'${escapeHtml(f.link.anchor)}'` : ''})">${escapeHtml(f.link.label)} →</button>` : ''}</div>
+                </details>`).join('');
+            }
+            const ft = document.getElementById('faq-tel');
+            if (ft) { ft.href = 'tel:' + tel; ft.textContent = '전화 문의 ' + tel; }
         }
 
         // ==================== 위탁안내: 서류 내려받기·작성·제출 ====================
