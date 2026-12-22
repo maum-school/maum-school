@@ -52,8 +52,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html tailwind.css site-config.js posts.js school-content.json robots.txt sitemap.xml _site/
-          # 블로그 데이터는 "목록 파일 + 글별 본문 파일"로 나눠 배포(첫 화면이 가벼워짐). 나누기에 실패하면 전체 파일을 그대로 배포
-          node tools/split-blog-data.js _site || { echo '::warning::블로그 데이터 분할 실패, 전체 파일로 배포합니다'; rm -rf _site/blog-bodies; cp blog-data.js _site/; }
+          # 옛 화면(파란 첫 화면)은 글 본문까지 든 전체 파일을 읽습니다. 새 디자인(태그 backup-new-design-20261223)으로 돌아갈 때는 그 태그의 이 파일과 index.html 을 함께 되돌리세요
+          cp blog-data.js _site/
           cp admin/public/school-content.mjs _site/
           cp -R files _site/
       - uses: actions/upload-pages-artifact@v3
